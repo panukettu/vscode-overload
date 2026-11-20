@@ -168,6 +168,16 @@
         "label": "overload geist borderless",
         "uiTheme": "vs-dark",
         "path": "./themes/overload-geist-borderless-color-theme.json"
+      },
+      {
+        "label": "overload gemini",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-gemini-color-theme.json"
+      },
+      {
+        "label": "overload gemini borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-gemini-borderless-color-theme.json"
       }
     ],
     "semanticTokenScopes": [

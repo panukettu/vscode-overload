@@ -9,6 +9,10 @@ All notable changes to the "overload" extension will be documented in this file.
 - Add borderless for both color themes
 - Add solidity semantic tokens
 
+## [Unreleased]
+
+- Add `gemini` variant (regular + borderless): Gemini code-block palette on the overload syntax system
+
 ## [1.2.0]
 
 - Remove dependency on APC Customize UI++ (broken since VSCode 1.94)

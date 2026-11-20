@@ -19,7 +19,7 @@
 
 ### More palettes
 
-Eleven variants that step away from the green accent. Each comes as a regular and a `borderless` theme, like the ones above.
+Twelve variants that step away from the green accent. Each comes as a regular and a `borderless` theme, like the ones above.
 
 - **overload ember**: warm charcoal with an ember-orange accent. Closest to the original: orange keywords, red-pink control flow, sky branches, lime functions, teal types, yellow classes, rose strings.
 - **overload graphite**: polished graphite and neon ink. Cool slate-black, coral keywords, pink control flow, violet functions, ice types, lemon classes, green strings.
@@ -32,6 +32,7 @@ Eleven variants that step away from the green accent. Each comes as a regular an
 - **overload ocean**: in the mold of Material's Deep Ocean. Deep navy-black, blue functions, purple keywords, red control flow, teal types, yellow classes, green strings, cyan accent.
 - **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, amber types, light-blue strings, blue accent.
 - **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, amber types, lemon classes, green strings.
+- **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, lemon classes, amber strings, magenta literals.
 
 Every palette follows the same system as the original overload, only the hues change. The syntax colors come from a dozen family hues, and each role is a fixed lightness / chroma step of its family, measured from the original theme:
 
