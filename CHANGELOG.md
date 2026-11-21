@@ -12,6 +12,7 @@ All notable changes to the "overload" extension will be documented in this file.
 ## [Unreleased]
 
 - Add `gemini` variant (regular + borderless): Gemini code-block palette on the overload syntax system
+- Borderless variants: dark separators in VS Code's floating-panel layout. The shell (title bar, status bar, gaps between cards) is a step darker than the editor, and cards lose their outlines
 
 ## [1.2.0]
 

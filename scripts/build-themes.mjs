@@ -1320,7 +1320,7 @@ const geist = (() => {
 const gemini = (() => {
   const bg = (L) => oklch(L, 0.004, 265);
   const c = {
-    bg0: bg(0.18),
+    bg0: bg(0.15),
     bg1: bg(0.235),
     bg2: bg(0.27),
     bg3: bg(0.3),
@@ -1416,7 +1416,13 @@ const gemini = (() => {
 // ---------------------------------------------------------------------------
 
 function uiColors(p, borderless) {
-  const chrome = borderless ? p.bg1 : p.bg0; // sidebar / status bar / activity bar
+  // VS Code's floating-panel layout draws the parts as cards on a shell
+  // (`modernUI.shellBackground`: title bar, status bar and the gaps between
+  // cards). Regular: the side cards share the shell's darkest step and every
+  // card is outlined. Borderless: no outlines; the cards take the editor
+  // background and the darker shell between them is the separator.
+  const shell = p.bg0;
+  const chrome = borderless ? p.bg1 : p.bg0; // sidebar / activity bar / minimap
   const border = borderless ? NONE : a(p.bg4, 0xb3);
   const borderSoft = borderless ? NONE : a(p.bg4, 0x66);
   const hover = a(p.fgMuted, 0x1f);
@@ -1647,6 +1653,12 @@ function uiColors(p, borderless) {
     "menu.separatorBackground": a(p.bg4, 0xcc),
     "menu.border": a(p.bg4, 0xcc),
     "minimap.background": chrome,
+    "modernUI.shellBackground": shell,
+    "modernUI.inactiveShellBackground": shell,
+    "surface.background": chrome,
+    ...(borderless
+      ? { "surface.border": NONE, "modernPanel.border": NONE, "editor.border": NONE }
+      : {}),
     "minimap.errorHighlight": p.error,
     "minimap.findMatchHighlight": a(p.accent2, 0x66),
     "minimap.selectionHighlight": p.selection,
@@ -1718,12 +1730,12 @@ function uiColors(p, borderless) {
     "sideBarTitle.background": chrome,
     "sideBarStickyScroll.background": chrome,
     "sideBarStickyScroll.border": borderSoft,
-    "statusBar.background": chrome,
+    "statusBar.background": shell,
     "statusBar.border": border,
     "statusBar.debuggingBackground": p.accent2,
     "statusBar.debuggingForeground": p.accentFg,
     "statusBar.foreground": p.tint,
-    "statusBar.noFolderBackground": chrome,
+    "statusBar.noFolderBackground": shell,
     "statusBarItem.activeBackground": a(p.fgMuted, 0x33),
     "statusBarItem.hoverBackground": a(p.fgMuted, 0x1f),
     "statusBarItem.hoverForeground": p.fg1,
@@ -1782,10 +1794,10 @@ function uiColors(p, borderless) {
     "textPreformat.foreground": p.fg1,
     "textPreformat.background": a(p.fgMuted, 0x1f),
     "textSeparator.foreground": a(p.bg4, 0xcc),
-    "titleBar.activeBackground": chrome,
+    "titleBar.activeBackground": shell,
     "titleBar.activeForeground": p.fg,
-    "titleBar.border": borderless ? a(p.bg4, 0x40) : border,
-    "titleBar.inactiveBackground": chrome,
+    "titleBar.border": border,
+    "titleBar.inactiveBackground": shell,
     "titleBar.inactiveForeground": p.fgDim,
     "toolbar.hoverBackground": hover,
     "toolbar.activeBackground": a(p.fgMuted, 0x33),
