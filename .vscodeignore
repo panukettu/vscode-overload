@@ -8,3 +8,4 @@ scripts/**
 *.lock
 new-themes
 temp
+.worktrees/**
