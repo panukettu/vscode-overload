@@ -19,7 +19,7 @@
 
 ### More palettes
 
-Twelve variants that step away from the green accent. Each comes as a regular and a `borderless` theme, like the ones above.
+Twenty-one variants that step away from the green accent. Each comes as a regular and a `borderless` theme, like the ones above.
 
 - **overload ember**: warm charcoal with an ember-orange accent. Closest to the original: orange keywords, red-pink control flow, sky branches, lime functions, teal types, yellow classes, rose strings.
 - **overload graphite**: polished graphite and neon ink. Cool slate-black, coral keywords, pink control flow, violet functions, ice types, lemon classes, green strings.
@@ -33,6 +33,15 @@ Twelve variants that step away from the green accent. Each comes as a regular an
 - **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, amber types, light-blue strings, blue accent.
 - **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, amber types, lemon classes, green strings.
 - **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, lemon classes, amber strings, magenta literals.
+- **overload jade** (reference: Green Enjoyer): deep-green side column on a green-black, mint keywords, yellow functions, blue strings and numbers, purple properties.
+- **overload nebula** (reference: Tokyo Shades): deep-space violet with neon ink: green keywords, orange functions, lime strings, magenta numbers.
+- **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, lime functions, sage strings, sky numbers.
+- **overload amethyst** (reference: Aura): violet-black, purple keywords, peach functions, mint strings, pink properties.
+- **overload canopy** (reference: NVIDIA Green Pro): green-black, green keywords, lime functions, green strings, yellow numbers.
+- **overload moss**: the canopy syntax on a green-led forest-black workbench.
+- **overload oxide**: copper and its patina. An oxblood-brown black with warm cream text, verdigris keywords and accent, copper-amber functions, steel-blue types, brass classes, patina green strings.
+- **overload garnet**: wine-black with a warm red cast and a coral accent.
+- **overload verdigris**: a teal-black with copper and patina tones.
 
 Every palette follows the same system as the original overload, only the hues change. The syntax colors come from a dozen family hues, and each role is a fixed lightness / chroma step of its family, measured from the original theme:
 
@@ -43,6 +52,37 @@ Every palette follows the same system as the original overload, only the hues ch
 - keywords sit at a deeper lightness than identifiers, and chroma is pushed to the edge of the sRGB gamut; blues and violets are made a little darker so they keep their color.
 
 All of them are generated from OKLCH palettes in [scripts/build-themes.mjs](scripts/build-themes.mjs); edit the palette and run `npm run build` to regenerate the generated JSON files. `npm run audit` checks every palette for low-contrast roles, for syntax areas that sit too close in color (keyword vs function name, `return` vs `if`, strings vs calls) and for related roles that drift apart, with the original overload hues as the reference.
+
+### Layout
+
+Every variant uses three backgrounds: the editor, a step of its own so the code area reads as a separate card; the side bar (explorer); and the frame (title bar, status bar and the gaps between panels). The activity bar strip at the bottom of the side bar matches the status bar below it, and the editor tab row matches the activity bar. The editor panel is never outlined, so no line runs along the top of the tab row, whatever `overload.borders` is set to. This holds in the classic layout and in the floating-panel layout (`"workbench.experimental.modernUI": true`). Regular variants outline the other panels and share the frame color with the side bar; in the `borderless` ones the frame is a step darker and the gaps between the panels are the separator.
+
+### Theme settings
+
+The themes can be tweaked from your `settings.json` (or the Settings UI, search `overload`). They apply to every overload variant:
+
+```jsonc
+{
+  // the editor takes the side bar / tab row background and vice versa
+  "overload.swapBackgrounds": false,
+  // -100..100 (%): positive = darker backgrounds, brighter text and syntax
+  "overload.contrast": 0,
+  // -100..100 (%): color intensity of syntax, accents and background tints
+  "overload.intensity": 0,
+  // "auto" | "on" | "off" | "black" | "black-shadow" | "light" | "light-shadow"
+  "overload.borders": "auto",
+  // how the above is applied, see below
+  "overload.config.useColorCustomization": false,
+}
+```
+
+- `borders`: `auto` keeps what the variant does (outlines for regular, none for `borderless`); `on` outlines the panels in every variant; `off` removes outlines and separators; `black` / `light` draw black or light translucent outlines; the `-shadow` forms also add stronger drop shadows under widgets and sticky scroll.
+- Small `contrast` / `intensity` steps (±10 to ±30) go a long way.
+
+VS Code has no API for adjusting a color theme at runtime, so the settings are applied in one of two ways, picked by `overload.config.useColorCustomization`:
+
+- `false` (default): the extension rewrites its own theme files from the shipped originals and asks you to reload the window. Your `settings.json` stays untouched. With every setting back at its default the original files are restored exactly as shipped. After an extension update your settings are applied again on the next start, with the same reload prompt.
+- `true`: the theme files stay as shipped and the tweaks for the active theme are written to your user `workbench.colorCustomizations`, `editor.tokenColorCustomizations` and `editor.semanticTokenColorCustomizations` as a `"[overload …]"` block. Changes apply immediately, no reload, and the block moves along when you switch themes. The cost is a generated block in `settings.json` (a few dozen keys for `swapBackgrounds` / `borders`, a few hundred entries once `contrast` / `intensity` touch the syntax colors). Entries you wrote yourself in those settings, including in the same `[overload …]` block, are kept and win over the generated ones.
 
 ### Default settings
 

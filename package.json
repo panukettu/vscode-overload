@@ -12,8 +12,9 @@
     "url": "https://github.com/panukettu/vscode-overload.git"
   },
   "publisher": "0xp",
+  "main": "./src/extension.js",
   "scripts": {
-    "build": "bun scripts/build-themes.mjs",
+    "build": "bun scripts/build-themes.mjs && oxfmt --disable-nested-config --write themes",
     "fmt": "oxfmt --disable-nested-config --write",
     "lint": "oxlint --disable-nested-config",
     "package": "vsce package",
@@ -178,6 +179,96 @@
         "label": "overload gemini borderless",
         "uiTheme": "vs-dark",
         "path": "./themes/overload-gemini-borderless-color-theme.json"
+      },
+      {
+        "label": "overload jade",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-jade-color-theme.json"
+      },
+      {
+        "label": "overload jade borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-jade-borderless-color-theme.json"
+      },
+      {
+        "label": "overload nebula",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-nebula-color-theme.json"
+      },
+      {
+        "label": "overload nebula borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-nebula-borderless-color-theme.json"
+      },
+      {
+        "label": "overload ash",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-ash-color-theme.json"
+      },
+      {
+        "label": "overload ash borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-ash-borderless-color-theme.json"
+      },
+      {
+        "label": "overload amethyst",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-amethyst-color-theme.json"
+      },
+      {
+        "label": "overload amethyst borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-amethyst-borderless-color-theme.json"
+      },
+      {
+        "label": "overload canopy",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-canopy-color-theme.json"
+      },
+      {
+        "label": "overload canopy borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-canopy-borderless-color-theme.json"
+      },
+      {
+        "label": "overload moss",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-moss-color-theme.json"
+      },
+      {
+        "label": "overload moss borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-moss-borderless-color-theme.json"
+      },
+      {
+        "label": "overload oxide",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-oxide-color-theme.json"
+      },
+      {
+        "label": "overload oxide borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-oxide-borderless-color-theme.json"
+      },
+      {
+        "label": "overload garnet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-garnet-color-theme.json"
+      },
+      {
+        "label": "overload garnet borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-garnet-borderless-color-theme.json"
+      },
+      {
+        "label": "overload verdigris",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-verdigris-color-theme.json"
+      },
+      {
+        "label": "overload verdigris borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-verdigris-borderless-color-theme.json"
       }
     ],
     "semanticTokenScopes": [
@@ -249,10 +340,73 @@
       "workbench.iconTheme": "material-icon-theme",
       "files.simpleDialog.enable": true,
       "workbench.activityBar.location": "bottom"
+    },
+    "configuration": {
+      "title": "overload",
+      "properties": {
+        "overload.swapBackgrounds": {
+          "type": "boolean",
+          "default": false,
+          "order": 0,
+          "markdownDescription": "Swap the editor background with the side bar (explorer) background, so the editor takes the side bar color and vice versa. In regular variants the frame, activity bar and tab row share the side bar color and swap with it."
+        },
+        "overload.contrast": {
+          "type": "number",
+          "default": 0,
+          "minimum": -100,
+          "maximum": 100,
+          "order": 1,
+          "markdownDescription": "Contrast adjustment in percent. Positive values darken the backgrounds and brighten text and syntax colors, negative values soften them. Small steps (±10 to ±30) go a long way."
+        },
+        "overload.intensity": {
+          "type": "number",
+          "default": 0,
+          "minimum": -100,
+          "maximum": 100,
+          "order": 2,
+          "markdownDescription": "Color intensity (chroma) adjustment in percent for syntax, UI accents and background tints. `-100` is greyscale, positive values are more vivid within the sRGB gamut."
+        },
+        "overload.borders": {
+          "type": "string",
+          "default": "auto",
+          "order": 3,
+          "enum": [
+            "auto",
+            "on",
+            "off",
+            "black",
+            "black-shadow",
+            "light",
+            "light-shadow"
+          ],
+          "enumDescriptions": [
+            "As designed by the variant: regular variants outline the panels, `borderless` ones do not.",
+            "Outline the panels in every variant, using the variant border color.",
+            "No panel outlines or separators.",
+            "Black outlines and separators.",
+            "Black outlines and separators, plus stronger drop shadows under widgets and sticky scroll.",
+            "Light, translucent outlines and separators.",
+            "Light, translucent outlines and separators, plus stronger drop shadows under widgets and sticky scroll."
+          ],
+          "markdownDescription": "Panel outlines and separators (side bar, editor, panel, status / title bar, tabs)."
+        },
+        "overload.config.useColorCustomization": {
+          "type": "boolean",
+          "default": false,
+          "order": 4,
+          "markdownDescription": "How the settings above are applied. `false`: the extension rewrites its own theme files and asks for a window reload; your `settings.json` stays untouched. `true`: the tweaks for the active theme are written to your user `#workbench.colorCustomizations#`, `#editor.tokenColorCustomizations#` and `#editor.semanticTokenColorCustomizations#` as a `[theme name]` block and apply immediately, no reload; the block follows the active theme. Your own entries in those settings are kept."
+        }
+      }
     }
   },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "extensionDependencies": [
     "PKief.material-icon-theme"
+  ],
+  "extensionKind": [
+    "ui"
   ],
   "icon": "assets/icon_512.png",
   "galleryBanner": {

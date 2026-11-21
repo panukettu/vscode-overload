@@ -1412,17 +1412,867 @@ const gemini = (() => {
 })();
 
 // ---------------------------------------------------------------------------
+// Reference variants. The final set combines the work of three parallel takes
+// on the same five reference screenshots ("iaz", "artsa" and this branch): for
+// each reference the workbench palette (backgrounds, chrome, accents) comes
+// from one take and the syntax colors from another. The source palettes are
+// kept as written in their branches and combined below.
+// ---------------------------------------------------------------------------
+
+// --- iaz palettes ---------------------------------------------------------
+
+// JADE. Deep-green chrome lit by mint: the side column and tabs bar take a
+// real jade green while the editor stays a near-black with a green cast
+// (reference: new-themes/theme-a.png). Gold storage, rose flow, blue
+// branches, mint functions, aqua types, lemon classes, green strings,
+// magenta numbers. Accent mint.
+const iazJade = (() => {
+  const bg = (L) => oklch(L, 0.018, 172);
+  const c = {
+    bg0: bg(0.115),
+    bg1: bg(0.155),
+    bg2: bg(0.2),
+    bg3: bg(0.24),
+    bg4: bg(0.3),
+    chrome: oklch(0.245, 0.055, 168),
+    fg: oklch(0.89, 0.015, 170),
+    fg1: oklch(0.94, 0.012, 170),
+    fgMuted: oklch(0.69, 0.025, 172),
+    fgDim: oklch(0.52, 0.02, 172),
+    mute: oklch(0.62, 0.03, 172),
+    mint: oklch(0.88, 0.17, 163),
+    seafoam: oklch(0.87, 0.14, 150),
+    jade: oklch(0.76, 0.14, 170),
+    gold: oklch(0.88, 0.16, 90),
+    amber: oklch(0.85, 0.13, 75),
+    lemon: oklch(0.93, 0.17, 105),
+    blue: oklch(0.79, 0.14, 235),
+    sky: oklch(0.86, 0.11, 220),
+    aqua: oklch(0.88, 0.13, 200),
+    violet: oklch(0.84, 0.13, 300),
+    magenta: oklch(0.8, 0.15, 330),
+    rose: oklch(0.75, 0.18, 355),
+    red: oklch(0.68, 0.19, 15),
+    tint: oklch(0.88, 0.09, 165),
+    tintStrong: oklch(0.9, 0.14, 162),
+  };
+  const t = syntax(
+    {
+      storage: 50,
+      flow: 350,
+      branch: 230,
+      call: 160,
+      type: 200,
+      class: 100,
+      ns: 125,
+      member: 300,
+      key: 80,
+      string: 128,
+      templ: 50,
+      number: 185,
+      constant: 330,
+      warm: 160,
+      object: 100,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload jade",
+    slug: "jade",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.mint,
+    accent2: c.gold,
+    accentFg: c.bg0,
+    cursor: c.gold,
+    selection: a(oklch(0.4, 0.06, 168), 0x99),
+    error: c.red,
+    warning: c.amber,
+    info: c.blue,
+    success: c.seafoam,
+    gitModified: c.blue,
+    bracket: [c.gold, c.magenta, c.blue],
+    terminal: {
+      black: bg(0.3),
+      red: c.red,
+      green: c.seafoam,
+      yellow: c.gold,
+      blue: c.blue,
+      magenta: c.magenta,
+      cyan: c.aqua,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.78, 0.15, 15),
+      brGreen: oklch(0.9, 0.12, 150),
+      brYellow: c.lemon,
+      brBlue: oklch(0.87, 0.09, 235),
+      brMagenta: oklch(0.87, 0.1, 330),
+      brCyan: oklch(0.91, 0.1, 200),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// NEBULA. Deep-space violet with neon ink (reference:
+// new-themes/theme-b.png): the whole workbench carries a real purple cast,
+// electric-violet keywords, neon-green calls, salmon strings, cyan types,
+// yellow classes, orange keys, magenta numbers.
+const iazNebula = (() => {
+  const bg = (L) => oklch(L, 0.055, 303);
+  const c = {
+    bg0: bg(0.14),
+    bg1: bg(0.185),
+    bg2: bg(0.225),
+    bg3: bg(0.26),
+    bg4: bg(0.32),
+    fg: oklch(0.9, 0.02, 290),
+    fg1: oklch(0.95, 0.015, 290),
+    fgMuted: oklch(0.7, 0.045, 295),
+    fgDim: oklch(0.53, 0.035, 295),
+    mute: oklch(0.63, 0.05, 295),
+    electric: oklch(0.62, 0.25, 285),
+    iris: oklch(0.74, 0.17, 290),
+    periwinkle: oklch(0.8, 0.14, 270),
+    neon: oklch(0.86, 0.23, 150),
+    lime: oklch(0.91, 0.2, 125),
+    lemon: oklch(0.93, 0.17, 100),
+    gold: oklch(0.88, 0.15, 85),
+    orange: oklch(0.84, 0.15, 70),
+    apricot: oklch(0.86, 0.13, 55),
+    salmon: oklch(0.82, 0.13, 25),
+    magenta: oklch(0.76, 0.22, 345),
+    cyan: oklch(0.88, 0.14, 195),
+    red: oklch(0.68, 0.21, 20),
+    tint: oklch(0.88, 0.1, 285),
+    tintStrong: oklch(0.9, 0.14, 280),
+  };
+  const t = syntax(
+    {
+      storage: 283,
+      flow: 5,
+      branch: 208,
+      call: 150,
+      type: 190,
+      class: 100,
+      ns: 120,
+      member: 310,
+      key: 75,
+      string: 25,
+      templ: 285,
+      number: 330,
+      constant: 300,
+      warm: 290,
+      object: 90,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload nebula",
+    slug: "nebula",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.electric,
+    accent2: c.neon,
+    accentFg: "#ffffff",
+    cursor: c.neon,
+    selection: a(oklch(0.42, 0.09, 295), 0xa6),
+    error: c.red,
+    warning: c.gold,
+    info: c.periwinkle,
+    success: c.neon,
+    gitModified: c.cyan,
+    bracket: [c.neon, c.magenta, c.gold],
+    terminal: {
+      black: bg(0.32),
+      red: c.red,
+      green: c.neon,
+      yellow: c.gold,
+      blue: c.iris,
+      magenta: c.magenta,
+      cyan: c.cyan,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.8, 0.15, 20),
+      brGreen: c.lime,
+      brYellow: c.lemon,
+      brBlue: oklch(0.85, 0.11, 270),
+      brMagenta: oklch(0.86, 0.12, 345),
+      brCyan: oklch(0.9, 0.1, 195),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// ASH. Minimal grey-on-grey with lime ink (reference: new-themes/theme-c.png):
+// neutral grey chrome a step darker than the editor, near-white text, and
+// only two real colors - lime and violet - plus a slightly muted version of
+// the standard hue system.
+const iazAsh = (() => {
+  const bg = (L) => oklch(L, 0.004, 120);
+  const c = {
+    bg0: bg(0.125),
+    bg1: bg(0.2),
+    bg2: bg(0.245),
+    bg3: bg(0.28),
+    bg4: bg(0.34),
+    fg: oklch(0.91, 0.006, 120),
+    fg1: oklch(0.95, 0.005, 120),
+    fgMuted: oklch(0.7, 0.008, 120),
+    fgDim: oklch(0.53, 0.008, 120),
+    mute: oklch(0.64, 0.012, 120),
+    lime: oklch(0.86, 0.19, 125),
+    chartreuse: oklch(0.88, 0.17, 115),
+    sage: oklch(0.81, 0.087, 120),
+    violet: oklch(0.72, 0.15, 290),
+    lilac: oklch(0.85, 0.1, 295),
+    blue: oklch(0.78, 0.12, 235),
+    cyan: oklch(0.86, 0.11, 200),
+    gold: oklch(0.86, 0.13, 85),
+    amber: oklch(0.84, 0.12, 70),
+    coral: oklch(0.78, 0.15, 30),
+    red: oklch(0.68, 0.19, 20),
+    tint: oklch(0.88, 0.07, 125),
+    tintStrong: oklch(0.9, 0.12, 125),
+  };
+  const t = syntax(
+    {
+      storage: 295,
+      flow: 0,
+      branch: 218,
+      call: 125,
+      type: 200,
+      class: 95,
+      ns: 115,
+      member: 250,
+      key: 75,
+      string: 152,
+      templ: 290,
+      number: 180,
+      constant: 320,
+      warm: 250,
+      object: 90,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+    { vivid: 0.88 },
+  );
+  return {
+    name: "overload ash",
+    slug: "ash",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.lime,
+    accent2: c.violet,
+    accentFg: c.bg0,
+    cursor: c.fg1,
+    selection: a(oklch(0.38, 0.04, 120), 0x99),
+    error: c.red,
+    warning: c.amber,
+    info: c.blue,
+    success: oklch(0.82, 0.13, 150),
+    gitModified: c.blue,
+    bracket: [c.violet, c.lime, c.gold],
+    terminal: {
+      black: bg(0.34),
+      red: c.red,
+      green: oklch(0.8, 0.14, 150),
+      yellow: c.gold,
+      blue: c.blue,
+      magenta: c.violet,
+      cyan: c.cyan,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.8, 0.14, 20),
+      brGreen: oklch(0.88, 0.12, 150),
+      brYellow: oklch(0.92, 0.1, 95),
+      brBlue: oklch(0.85, 0.09, 235),
+      brMagenta: c.lilac,
+      brCyan: oklch(0.9, 0.09, 200),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// AMETHYST. Violet ink on a violet-black (reference: new-themes/theme-d.png):
+// amethyst keywords and accents, mint strings, aqua functions, peach keys,
+// magenta numbers on a cool near-black with a violet cast.
+const iazAmethyst = (() => {
+  const bg = (L) => oklch(L, 0.015, 285);
+  const c = {
+    bg0: bg(0.125),
+    bg1: bg(0.185),
+    bg2: bg(0.23),
+    bg3: bg(0.27),
+    bg4: bg(0.33),
+    fg: oklch(0.9, 0.008, 280),
+    fg1: oklch(0.95, 0.006, 280),
+    fgMuted: oklch(0.7, 0.018, 282),
+    fgDim: oklch(0.53, 0.015, 282),
+    mute: oklch(0.63, 0.02, 285),
+    amethyst: oklch(0.68, 0.17, 295),
+    lilac: oklch(0.85, 0.11, 300),
+    orchid: oklch(0.8, 0.15, 320),
+    magenta: oklch(0.78, 0.17, 335),
+    salmon: oklch(0.78, 0.16, 15),
+    peach: oklch(0.88, 0.12, 70),
+    gold: oklch(0.87, 0.14, 85),
+    lemon: oklch(0.92, 0.16, 100),
+    mint: oklch(0.88, 0.14, 160),
+    seafoam: oklch(0.86, 0.13, 150),
+    aqua: oklch(0.87, 0.13, 185),
+    sky: oklch(0.85, 0.12, 225),
+    blue: oklch(0.78, 0.14, 240),
+    red: oklch(0.68, 0.2, 20),
+    tint: oklch(0.87, 0.09, 295),
+    tintStrong: oklch(0.89, 0.13, 295),
+  };
+  const t = syntax(
+    {
+      storage: 285,
+      flow: 350,
+      branch: 210,
+      call: 180,
+      type: 225,
+      class: 95,
+      ns: 120,
+      member: 255,
+      key: 75,
+      string: 145,
+      templ: 285,
+      number: 330,
+      constant: 305,
+      warm: 280,
+      object: 90,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload amethyst",
+    slug: "amethyst",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.amethyst,
+    accent2: c.mint,
+    accentFg: "#ffffff",
+    cursor: c.mint,
+    selection: a(oklch(0.4, 0.07, 290), 0xa6),
+    error: c.red,
+    warning: c.gold,
+    info: c.sky,
+    success: c.seafoam,
+    gitModified: c.sky,
+    bracket: [c.amethyst, c.mint, c.peach],
+    terminal: {
+      black: bg(0.33),
+      red: c.salmon,
+      green: c.seafoam,
+      yellow: c.gold,
+      blue: c.blue,
+      magenta: c.orchid,
+      cyan: c.aqua,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.8, 0.14, 15),
+      brGreen: oklch(0.9, 0.11, 150),
+      brYellow: c.lemon,
+      brBlue: oklch(0.85, 0.1, 240),
+      brMagenta: oklch(0.86, 0.12, 320),
+      brCyan: oklch(0.9, 0.1, 185),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// MOSS. A green-led theme on a forest black (reference: new-themes/theme-e.png):
+// chartreuse keywords, lime functions, green strings and sage text with rose
+// flow and blue branches as the counterpoints.
+const iazMoss = (() => {
+  const bg = (L) => oklch(L, 0.012, 145);
+  const c = {
+    bg0: bg(0.115),
+    bg1: bg(0.17),
+    bg2: bg(0.215),
+    bg3: bg(0.25),
+    bg4: bg(0.31),
+    fg: oklch(0.92, 0.02, 140),
+    fg1: oklch(0.96, 0.015, 140),
+    fgMuted: oklch(0.7, 0.03, 145),
+    fgDim: oklch(0.53, 0.025, 145),
+    mute: oklch(0.63, 0.035, 145),
+    chartreuse: oklch(0.82, 0.2, 132),
+    lime: oklch(0.88, 0.19, 118),
+    lemon: oklch(0.92, 0.17, 105),
+    green: oklch(0.86, 0.16, 150),
+    sage: oklch(0.79, 0.07, 140),
+    mintWhite: oklch(0.94, 0.03, 135),
+    olive: oklch(0.8, 0.12, 95),
+    amber: oklch(0.84, 0.13, 75),
+    rose: oklch(0.75, 0.18, 0),
+    blue: oklch(0.76, 0.14, 225),
+    cyan: oklch(0.85, 0.12, 195),
+    violet: oklch(0.78, 0.14, 300),
+    red: oklch(0.67, 0.19, 20),
+    tint: oklch(0.89, 0.08, 140),
+    tintStrong: oklch(0.9, 0.13, 135),
+  };
+  const t = syntax(
+    {
+      storage: 132,
+      flow: 0,
+      branch: 222,
+      call: 175,
+      type: 240,
+      class: 95,
+      ns: 118,
+      member: 150,
+      key: 75,
+      string: 138,
+      templ: 90,
+      number: 320,
+      constant: 300,
+      warm: 140,
+      object: 95,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload moss",
+    slug: "moss",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.chartreuse,
+    accent2: c.lime,
+    accentFg: c.bg0,
+    cursor: c.lime,
+    selection: a(oklch(0.4, 0.06, 145), 0x99),
+    error: c.red,
+    warning: c.amber,
+    info: c.blue,
+    success: c.green,
+    gitModified: c.cyan,
+    bracket: [c.chartreuse, c.rose, c.blue],
+    terminal: {
+      black: bg(0.31),
+      red: c.red,
+      green: c.green,
+      yellow: c.amber,
+      blue: c.blue,
+      magenta: c.violet,
+      cyan: c.cyan,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.79, 0.15, 15),
+      brGreen: oklch(0.89, 0.12, 150),
+      brYellow: c.lemon,
+      brBlue: oklch(0.85, 0.1, 225),
+      brMagenta: oklch(0.86, 0.11, 300),
+      brCyan: oklch(0.9, 0.09, 195),
+      brWhite: c.mintWhite,
+    },
+  };
+})();
+
+// GARNET. Wine-black with garnet ink: a warm red cast in the background,
+// coral keywords and accent, pink-red flow, blue branches, mint functions,
+// teal types, lemon classes, green strings, periwinkle numbers.
+const iazGarnet = (() => {
+  const bg = (L) => oklch(L, 0.014, 20);
+  const c = {
+    bg0: bg(0.11),
+    bg1: bg(0.155),
+    bg2: bg(0.2),
+    bg3: bg(0.24),
+    bg4: bg(0.3),
+    fg: oklch(0.89, 0.012, 30),
+    fg1: oklch(0.94, 0.01, 30),
+    fgMuted: oklch(0.69, 0.022, 25),
+    fgDim: oklch(0.52, 0.018, 25),
+    mute: oklch(0.62, 0.028, 22),
+    garnet: oklch(0.7, 0.19, 25),
+    coral: oklch(0.78, 0.16, 35),
+    rose: oklch(0.8, 0.14, 5),
+    blush: oklch(0.88, 0.09, 10),
+    gold: oklch(0.87, 0.14, 85),
+    amber: oklch(0.85, 0.13, 70),
+    lemon: oklch(0.92, 0.16, 100),
+    mint: oklch(0.87, 0.14, 158),
+    green: oklch(0.85, 0.15, 142),
+    teal: oklch(0.87, 0.12, 190),
+    sky: oklch(0.85, 0.12, 225),
+    blue: oklch(0.78, 0.14, 240),
+    periwinkle: oklch(0.8, 0.13, 275),
+    red: oklch(0.67, 0.2, 18),
+    tint: oklch(0.87, 0.09, 30),
+    tintStrong: oklch(0.88, 0.13, 25),
+  };
+  const t = syntax(
+    {
+      storage: 30,
+      flow: 345,
+      branch: 232,
+      call: 152,
+      type: 195,
+      class: 98,
+      ns: 120,
+      member: 300,
+      key: 75,
+      string: 122,
+      templ: 30,
+      number: 280,
+      constant: 320,
+      warm: 30,
+      object: 95,
+    },
+    { comment: a(c.mute, 0xd9), dim: c.fgDim, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload garnet",
+    slug: "garnet",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.garnet,
+    accent2: c.gold,
+    accentFg: "#ffffff",
+    cursor: c.gold,
+    selection: a(oklch(0.4, 0.06, 20), 0x99),
+    error: c.red,
+    warning: c.amber,
+    info: c.sky,
+    success: c.green,
+    gitModified: c.sky,
+    bracket: [c.coral, c.mint, c.gold],
+    terminal: {
+      black: bg(0.3),
+      red: c.red,
+      green: c.green,
+      yellow: c.gold,
+      blue: c.blue,
+      magenta: oklch(0.78, 0.15, 335),
+      cyan: c.teal,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.79, 0.15, 18),
+      brGreen: oklch(0.89, 0.12, 142),
+      brYellow: c.lemon,
+      brBlue: oklch(0.85, 0.1, 240),
+      brMagenta: oklch(0.86, 0.11, 335),
+      brCyan: oklch(0.9, 0.09, 190),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// --- artsa palettes -------------------------------------------------------
+
+// Each reference supplies the editor, surrounding chrome and five main JS roles.
+// Extend those hues through Overload's type, declaration and nested-scope rules.
+function referencePalette({
+  slug,
+  editor,
+  chrome,
+  accent,
+  keyword,
+  call,
+  string,
+  number,
+  property,
+  flow,
+  branch,
+  classHue = 302,
+  keyHue = 34,
+  status,
+}) {
+  const hue = (color) => oklchOf(color)[2];
+  const h = hue(accent);
+  const foreground = oklch(0.92, 0.012, h);
+  const muted = oklch(0.81, 0.025, h);
+  const t = syntax(
+    {
+      storage: hue(keyword),
+      flow,
+      branch,
+      call: hue(call),
+      type: 227,
+      class: classHue,
+      ns: 145,
+      member: hue(property),
+      key: keyHue,
+      string: hue(string),
+      number: hue(number),
+      constant: 309,
+      warm: 245,
+      object: h,
+    },
+    {
+      comment: oklch(0.64, 0.024, h),
+      dim: muted,
+      fg: foreground,
+      fg1: foreground,
+      override: { keyword, function: call, method: call, string, number, property },
+    },
+  );
+  return {
+    ...graphite,
+    name: `overload ${slug}`,
+    slug,
+    t,
+    bg0: chrome,
+    bg1: editor,
+    bg2: shade(editor, 0.055, 0, 0),
+    bg3: shade(editor, 0.09, 0, 0),
+    bg4: shade(editor, 0.15, 0, 0),
+    fg: foreground,
+    fg1: oklch(0.96, 0.01, h),
+    fgMuted: muted,
+    fgDim: t.comment,
+    grey: muted,
+    accent,
+    accent2: call,
+    accentFg: chrome,
+    cursor: accent,
+    tint: oklch(0.85, 0.07, h),
+    tintStrong: oklch(0.91, 0.09, h),
+    bracket: [call, property, number],
+    selection: a(accent, 0x33),
+    status,
+  };
+}
+
+const artsaPalettes = [
+  {
+    slug: "jade",
+    editor: "#0e0e12",
+    chrome: "#08090c",
+    accent: "#56ffcf",
+    status: "#164236",
+    keyword: "#6affba",
+    call: "#ffd24e",
+    string: "#83adff",
+    number: "#83adff",
+    property: "#dd88ff",
+    flow: 335,
+    branch: 164,
+  },
+  {
+    slug: "shinjuku",
+    editor: "#170d28",
+    chrome: "#10091e",
+    accent: "#c397ff",
+    status: "#19132f",
+    keyword: "#00ff94",
+    call: "#ffb731",
+    string: "#c0ff27",
+    number: "#ff70df",
+    property: "#ff8894",
+    flow: 332,
+    branch: 110,
+    keyHue: 285,
+  },
+  {
+    slug: "sandbox",
+    editor: "#1b1b1b",
+    chrome: "#0d0d0d",
+    accent: "#d6f75c",
+    keyword: "#ad99ff",
+    call: "#d6fa59",
+    string: "#c0d889",
+    number: "#6ddfff",
+    property: "#e3e3dc",
+    flow: 345,
+    branch: 282,
+    classHue: 25,
+  },
+  {
+    slug: "aura",
+    editor: "#15141b",
+    chrome: "#0e0d12",
+    accent: "#aa88ff",
+    keyword: "#b38aff",
+    call: "#ffca80",
+    string: "#66ffd6",
+    number: "#65ffcd",
+    property: "#f4a3ef",
+    flow: 344,
+    branch: 272,
+    classHue: 350,
+  },
+  {
+    slug: "canopy",
+    editor: "#0b100c",
+    chrome: "#080c08",
+    accent: "#a6eb26",
+    keyword: "#a8ee18",
+    call: "#d7f879",
+    string: "#b9eb44",
+    number: "#ffcf64",
+    property: "#d2e4c9",
+    flow: 56,
+    branch: 141,
+  },
+  {
+    slug: "verdigris",
+    editor: "#101e21",
+    chrome: "#091316",
+    accent: "#efab7c",
+    keyword: "#efa878",
+    call: "#74e2c4",
+    string: "#d7df91",
+    number: "#a9c6fc",
+    property: "#d9bfe4",
+    flow: 348,
+    branch: 234,
+  },
+].map(referencePalette);
+
+const artsa = Object.fromEntries(artsaPalettes.map((p) => [p.slug, p]));
+
+// Workbench palette from `base`, syntax from `syntax`: token roles, bracket
+// pair colors and comment style. Named after the base.
+const withSyntax = (base, syntax) => ({
+  ...base,
+  t: syntax.t,
+  bracket: syntax.bracket,
+  commentStyle: syntax.commentStyle,
+});
+
+// A (Green Enjoyer): iaz jade, artsa jade syntax.
+const jade = withSyntax(iazJade, artsa.jade);
+// B (Tokyo Shades): iaz nebula, string colors from artsa shinjuku.
+const nebula = {
+  ...iazNebula,
+  t: {
+    ...iazNebula.t,
+    string: artsa.shinjuku.t.string,
+    stringPunct: artsa.shinjuku.t.stringPunct,
+  },
+};
+// C (codesandbox): iaz ash, artsa sandbox syntax.
+const ash = withSyntax(iazAsh, artsa.sandbox);
+// D (Aura): iaz amethyst, artsa aura syntax.
+const amethyst = withSyntax(iazAmethyst, artsa.aura);
+// E (NVIDIA Green Pro): artsa canopy as is, plus moss: iaz moss with the
+// canopy syntax.
+const canopy = artsa.canopy;
+const moss = withSyntax(iazMoss, artsa.canopy);
+// each take's own extra dark variant: oxide (below), iaz garnet, artsa verdigris
+const garnet = iazGarnet;
+const verdigris = artsa.verdigris;
+
+// OXIDE. Copper and its patina: an oxblood-brown black with warm cream
+// text, verdigris storage keywords and accent, copper-amber functions, steel
+// blue types, brass classes, patina green strings and lilac numbers. Red flow,
+// indigo branches, pale rose properties, magenta keys.
+const oxide = (() => {
+  const bg = (L) => oklch(L, 0.018, 30);
+  const c = {
+    bg0: bg(0.145),
+    bg1: bg(0.175),
+    bg2: bg(0.21),
+    bg3: bg(0.245),
+    bg4: bg(0.31),
+    fg: oklch(0.9, 0.02, 60),
+    fg1: oklch(0.95, 0.015, 65),
+    fgMuted: oklch(0.7, 0.025, 50),
+    fgDim: oklch(0.54, 0.025, 45),
+    dimText: oklch(0.6, 0.025, 45),
+    mute: oklch(0.63, 0.03, 40),
+    verdigris: oklch(0.78, 0.12, 180),
+    patina: oklch(0.86, 0.1, 175),
+    copper: oklch(0.75, 0.15, 50),
+    amber: oklch(0.86, 0.14, 70),
+    brass: oklch(0.9, 0.14, 95),
+    coral: oklch(0.74, 0.16, 25),
+    rose: oklch(0.78, 0.14, 350),
+    blue: oklch(0.74, 0.12, 240),
+    red: oklch(0.68, 0.19, 25),
+  };
+  const t = syntax(
+    {
+      storage: 180,
+      flow: 0,
+      branch: 260,
+      call: [60, 0, 0.75],
+      type: 240,
+      class: 95,
+      ns: 130,
+      member: 10,
+      key: 320,
+      string: 145,
+      templ: 350,
+      number: 165,
+      constant: 300,
+      warm: 40,
+      object: 80,
+    },
+    { comment: c.mute, dim: c.dimText, fg: c.fg, fg1: c.fg1 },
+  );
+  return {
+    name: "overload oxide",
+    slug: "oxide",
+    ...c,
+    grey: c.mute,
+    t,
+    accent: c.verdigris,
+    accent2: c.copper,
+    accentFg: c.bg0,
+    cursor: c.amber,
+    selection: a(oklch(0.4, 0.05, 30), 0xa6),
+    error: c.red,
+    warning: c.amber,
+    info: c.blue,
+    success: oklch(0.8, 0.13, 150),
+    gitModified: c.amber,
+    bracket: [c.amber, c.verdigris, c.rose],
+    tint: oklch(0.86, 0.07, 175),
+    tintStrong: oklch(0.88, 0.12, 180),
+    terminal: {
+      black: bg(0.31),
+      red: c.coral,
+      green: oklch(0.8, 0.13, 150),
+      yellow: c.amber,
+      blue: c.blue,
+      magenta: c.rose,
+      cyan: c.verdigris,
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.82, 0.12, 25),
+      brGreen: oklch(0.88, 0.11, 150),
+      brYellow: c.brass,
+      brBlue: oklch(0.85, 0.08, 240),
+      brMagenta: oklch(0.86, 0.1, 350),
+      brCyan: c.patina,
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// ---------------------------------------------------------------------------
 // Workbench colors
 // ---------------------------------------------------------------------------
 
 function uiColors(p, borderless) {
   // VS Code's floating-panel layout draws the parts as cards on a shell
   // (`modernUI.shellBackground`: title bar, status bar and the gaps between
-  // cards). Regular: the side cards share the shell's darkest step and every
-  // card is outlined. Borderless: no outlines; the cards take the editor
-  // background and the darker shell between them is the separator.
-  const shell = p.bg0;
-  const chrome = borderless ? p.bg1 : p.bg0; // sidebar / activity bar / minimap
+  // cards). Three backgrounds carry the layout:
+  // - `editor`, the code area, its own step so it reads as a separate card
+  // - `chrome`, the side bar (explorer) card
+  // - `shell`, the frame: title bar, status bar and the gaps between cards.
+  //   The activity bar strip (bottom of the side bar card) takes it, so it
+  //   matches the status bar below it, and the editor tab row matches the
+  //   activity bar (`surface.background` in the modern UI,
+  //   `editorGroupHeader.tabsBackground` in the classic one).
+  // Regular: the shell shares the chrome step and every card is outlined.
+  // Borderless: no outlines; the shell drops a step below the chrome and the
+  // dark gaps between cards are the separator. Palettes may set `chrome`
+  // (a tinted side column), `editorBg` and `shell` / `status` (frame color).
+  const chrome = p.chrome ?? p.bg0; // side bar / minimap
+  const editor = p.editorBg ?? p.bg1;
+  const shell = p.shell ?? p.status ?? (borderless ? shade(p.bg0, -0.035, 0, 0) : p.bg0);
   const border = borderless ? NONE : a(p.bg4, 0xb3);
   const borderSoft = borderless ? NONE : a(p.bg4, 0x66);
   const hover = a(p.fgMuted, 0x1f);
@@ -1430,14 +2280,14 @@ function uiColors(p, borderless) {
   const T = p.terminal;
   return {
     "activityBar.activeBorder": p.accent,
-    "activityBar.background": chrome,
+    "activityBar.background": shell,
     "activityBar.border": border,
     "activityBar.foreground": p.fg,
     "activityBar.inactiveForeground": a(p.fgMuted, 0xe6),
     "activityBarBadge.background": p.accent,
     "activityBarBadge.foreground": p.accentFg,
     "activityBarTop.activeBorder": p.accent,
-    "activityBarTop.background": chrome,
+    "activityBarTop.background": shell,
     "activityBarTop.foreground": p.fg,
     "activityBarTop.inactiveForeground": a(p.fgMuted, 0xe6),
     "activityBarTop.dropBorder": p.accent,
@@ -1486,7 +2336,7 @@ function uiColors(p, borderless) {
     "dropdown.listBackground": p.bg2,
     "dropdown.border": a(p.bg4, 0xcc),
     "dropdown.foreground": p.fg,
-    "editor.background": p.bg1,
+    "editor.background": editor,
     "editor.findMatchBackground": NONE,
     "editor.findMatchBorder": p.accent2,
     "editor.findMatchHighlightBackground": NONE,
@@ -1526,8 +2376,8 @@ function uiColors(p, borderless) {
     "editorGroup.border": border,
     "editorGroup.dropBackground": a(p.accent, 0x1a),
     "editorGroupHeader.border": NONE,
-    "editorGroupHeader.noTabsBackground": p.bg1,
-    "editorGroupHeader.tabsBackground": NONE,
+    "editorGroupHeader.noTabsBackground": editor,
+    "editorGroupHeader.tabsBackground": shell,
     "editorGroupHeader.tabsBorder": borderSoft,
     "editorGutter.addedBackground": p.success,
     "editorGutter.deletedBackground": p.error,
@@ -1563,7 +2413,7 @@ function uiColors(p, borderless) {
     "editorOverviewRuler.wordHighlightForeground": a(p.info, 0x66),
     "editorOverviewRuler.wordHighlightStrongForeground": a(p.accent, 0x66),
     "editorRuler.foreground": a(p.fgMuted, 0x26),
-    "editorStickyScroll.background": p.bg1,
+    "editorStickyScroll.background": editor,
     "editorStickyScroll.border": borderless ? a(p.bg4, 0x66) : a(p.bg4, 0x99),
     "editorStickyScroll.shadow": borderless ? NONE : a("#000000", 0x4d),
     "editorStickyScrollHover.background": hover,
@@ -1655,10 +2505,11 @@ function uiColors(p, borderless) {
     "minimap.background": chrome,
     "modernUI.shellBackground": shell,
     "modernUI.inactiveShellBackground": shell,
-    "surface.background": chrome,
-    ...(borderless
-      ? { "surface.border": NONE, "modernPanel.border": NONE, "editor.border": NONE }
-      : {}),
+    "surface.background": shell,
+    // the editor card is never outlined: VS Code draws its outline with one
+    // color on all four sides, and its top edge would run along the tab row
+    "editor.border": NONE,
+    ...(borderless ? { "surface.border": NONE, "modernPanel.border": NONE } : {}),
     "minimap.errorHighlight": p.error,
     "minimap.findMatchHighlight": a(p.accent2, 0x66),
     "minimap.selectionHighlight": p.selection,
@@ -1677,13 +2528,13 @@ function uiColors(p, borderless) {
     "notificationsErrorIcon.foreground": p.error,
     "notificationsWarningIcon.foreground": p.warning,
     "notificationsInfoIcon.foreground": p.info,
-    "panel.background": p.bg1,
+    "panel.background": editor,
     "panel.border": border,
     "panelTitle.activeBorder": p.accent,
     "panelTitle.activeForeground": p.tint,
     "panelTitle.inactiveForeground": p.fgMuted,
     "panelSection.border": borderSoft,
-    "panelSectionHeader.background": p.bg1,
+    "panelSectionHeader.background": editor,
     "peekView.border": a(p.accent, 0x80),
     "peekViewEditor.background": p.bg2,
     "peekViewEditor.matchHighlightBackground": NONE,
@@ -1748,7 +2599,7 @@ function uiColors(p, borderless) {
     "statusBarItem.errorForeground": p.accentFg,
     "statusBarItem.warningBackground": p.warning,
     "statusBarItem.warningForeground": p.accentFg,
-    "tab.activeBackground": p.bg1,
+    "tab.activeBackground": editor,
     "tab.activeBorder": p.accent,
     "tab.activeBorderTop": NONE,
     "tab.activeForeground": p.tint,
@@ -1757,7 +2608,7 @@ function uiColors(p, borderless) {
     "tab.hoverBackground": hover,
     "tab.inactiveBackground": NONE,
     "tab.inactiveForeground": p.fgMuted,
-    "tab.unfocusedActiveBackground": NONE,
+    "tab.unfocusedActiveBackground": editor,
     "tab.unfocusedActiveBorder": a(p.accent, 0x66),
     "tab.unfocusedActiveBorderTop": NONE,
     "tab.unfocusedActiveForeground": a(p.tint, 0xb3),
@@ -1779,13 +2630,13 @@ function uiColors(p, borderless) {
     "terminal.ansiBrightMagenta": T.brMagenta,
     "terminal.ansiBrightCyan": T.brCyan,
     "terminal.ansiBrightWhite": T.brWhite,
-    "terminal.background": p.bg1,
+    "terminal.background": editor,
     "terminal.foreground": p.fg,
     "terminal.selectionBackground": p.selection,
     "terminal.initialHintForeground": p.fgDim,
     "terminal.tab.activeBorder": p.accent,
     "terminalCursor.foreground": p.cursor,
-    "terminalStickyScroll.background": p.bg1,
+    "terminalStickyScroll.background": editor,
     "textBlockQuote.background": p.bg2,
     "textBlockQuote.border": a(p.accent, 0x80),
     "textCodeBlock.background": p.bg2,
@@ -1804,7 +2655,7 @@ function uiColors(p, borderless) {
     "tree.indentGuidesStroke": a(p.fgMuted, 0x66),
     "tree.inactiveIndentGuidesStroke": a(p.fgMuted, 0x26),
     "walkThrough.embeddedEditorBackground": p.bg2,
-    "welcomePage.background": p.bg1,
+    "welcomePage.background": editor,
     "welcomePage.progress.background": p.bg3,
     "welcomePage.progress.foreground": p.accent,
     "welcomePage.tileBackground": p.bg2,
@@ -1896,7 +2747,7 @@ function tokenColors(p) {
     r("source.solidity entity.name.function.modifier", s.modifierFn, plain),
     r("meta.parameters variable.parameter", t.parameter, italic),
     r("meta.block variable.parameter", t.parameter, italic),
-    r(["comment"], t.comment, plain),
+    r(["comment"], t.comment, { fontStyle: p.commentStyle ?? "" }),
     r(["string", "constant.other.symbol"], t.string),
     r(["string.regexp", "constant.character", "constant.other"], t.regexp),
     r(["constant.numeric", "constant.language"], t.constant),
@@ -2369,6 +3220,15 @@ export const palettes = [
   primer,
   geist,
   gemini,
+  jade,
+  nebula,
+  ash,
+  amethyst,
+  canopy,
+  moss,
+  oxide,
+  garnet,
+  verdigris,
 ];
 export { buildTheme, syntax };
 

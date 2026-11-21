@@ -13,6 +13,11 @@ All notable changes to the "overload" extension will be documented in this file.
 
 - Add `gemini` variant (regular + borderless): Gemini code-block palette on the overload syntax system
 - Borderless variants: dark separators in VS Code's floating-panel layout. The shell (title bar, status bar, gaps between cards) is a step darker than the editor, and cards lose their outlines
+- Add `jade`, `nebula`, `ash`, `amethyst`, `canopy`, `moss`, `oxide`, `garnet` and `verdigris` variants (regular + borderless). They combine three parallel takes on the same reference screenshots: for each reference the workbench palette comes from one take and the syntax colors from another
+- All variants: the editor has its own background, a step apart from the side bar; the activity bar strip matches the status bar below it and the editor tab row matches the activity bar, in both the classic and the floating-panel (`workbench.experimental.modernUI`) layout. The editor panel is never outlined, so no line runs along the top of the tab row with any `overload.borders` setting
+- Add theme settings `overload.swapBackgrounds`, `overload.contrast`, `overload.intensity` and `overload.borders`. The extension rewrites its theme files from the shipped originals and asks for a window reload; defaults restore the originals
+- Add `overload.config.useColorCustomization`: apply the theme settings live as theme-scoped user color / token customizations instead of rewriting the theme files (no reload; the block follows the active theme, user entries are kept)
+- Generated palettes: optional italic comments, title / status bar shell color and per-role overrides
 
 ## [1.2.0]
 
