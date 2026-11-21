@@ -6,3 +6,5 @@ vsc-extension-quickstart.md
 scripts/**
 **.config.mts
 *.lock
+new-themes
+temp
