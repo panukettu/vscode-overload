@@ -4,3 +4,5 @@
 .gitignore
 vsc-extension-quickstart.md
 scripts/**
+**.config.mts
+*.lock
