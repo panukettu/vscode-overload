@@ -1,7 +1,7 @@
 {
   "name": "overload",
   "displayName": "overload",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "A vibrant theme in a dozen palettes, works best with Solidity / TypeScript.",
   "categories": [
     "Themes"
@@ -307,40 +307,6 @@
         }
       }
     ],
-    "configurationDefaults": {
-      "editor.fontFamily": "Ubuntu Mono, Roboto Mono, Input Mono, Verdana",
-      "workbench.fontAliasing": "auto",
-      "editor.inlineSuggest.fontFamily": "Ubuntu Mono",
-      "editor.codeLensFontFamily": "Ubuntu Mono",
-      "terminal.integrated.fontFamily": "Roboto Mono",
-      "scm.inputFontFamily": "Roboto Mono",
-      "editor.fontSize": 13.6,
-      "editor.suggestFontSize": 13,
-      "editor.codeLensFontSize": 11,
-      "editor.letterSpacing": 0.9,
-      "editor.lineHeight": 1.8,
-      "editor.fontWeight": 400,
-      "editor.fontLigatures": true,
-      "window.zoomLevel": -1.45,
-      "workbench.tree.indent": 26,
-      "workbench.tree.renderIndentGuides": "none",
-      "editor.defaultColorDecorators": "auto",
-      "editor.guides.bracketPairs": "active",
-      "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
-      "editor.guides.highlightActiveIndentation": "always",
-      "editor.colorDecorators": true,
-      "editor.renderWhitespace": "none",
-      "editor.minimap.renderCharacters": false,
-      "editor.minimap.enabled": false,
-      "editor.glyphMargin": false,
-      "editor.stickyScroll.enabled": true,
-      "editor.showFoldingControls": "always",
-      "diffEditor.renderIndicators": true,
-      "breadcrumbs.icons": true,
-      "workbench.iconTheme": "material-icon-theme",
-      "files.simpleDialog.enable": true,
-      "workbench.activityBar.location": "bottom"
-    },
     "configuration": {
       "title": "overload",
       "properties": {
