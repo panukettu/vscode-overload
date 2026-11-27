@@ -22,7 +22,8 @@
     "test": "bun test",
     "publish:vsce": "vsce publish --packagePath overload-$npm_package_version.vsix",
     "publish:ovsx": "bunx ovsx publish overload-$npm_package_version.vsix",
-    "release:build": "bun run build && bun run audit && bun run package",
+    "release": "bun scripts/release.mjs",
+    "release:build": "bun run build && bun run lint && bun test && bun run audit && bun run package",
     "release:publish": "bun run publish:vsce && bun run publish:ovsx"
   },
   "devDependencies": {
