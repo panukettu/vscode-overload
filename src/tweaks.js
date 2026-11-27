@@ -21,6 +21,7 @@ const HARD_BORDERS = [
   "panel.border",
   "editorGroup.border",
   "statusBar.border",
+  "statusBar.debuggingBorder",
   "statusBar.noFolderBorder",
   "titleBar.border",
   "surface.border",
@@ -36,6 +37,8 @@ const SOFT_BORDERS = [
   "sideBarSectionHeader.border",
   "panelSection.border",
   "panelSectionHeader.border",
+  "panelTitle.border",
+  "multiDiffEditor.border",
   "sideBarStickyScroll.border",
   "panelStickyScroll.border",
   "editorStickyScroll.border",
@@ -43,6 +46,7 @@ const SOFT_BORDERS = [
 ];
 const SHADOWS = {
   "widget.shadow": "#000000b3",
+  "inlineChat.shadow": "#000000b3",
   "scrollbar.shadow": "#00000099",
   "editorStickyScroll.shadow": "#00000099",
   "sideBarStickyScroll.shadow": "#00000099",

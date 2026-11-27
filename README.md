@@ -51,7 +51,7 @@ Every palette follows the same system as the original overload, only the hues ch
 - plain variables are near-neutral and locals inside a function body drop to a muted grey, so calls and signatures stand out. Parameters are italic everywhere, so you can see where a function's inputs are used without another color.
 - keywords sit at a deeper lightness than identifiers, and chroma is pushed to the edge of the sRGB gamut; blues and violets are made a little darker so they keep their color.
 
-All of them are generated from OKLCH palettes in [scripts/build-themes.mjs](scripts/build-themes.mjs); edit the palette and run `npm run build` to regenerate the generated JSON files. `npm run audit` checks every palette for low-contrast roles, for syntax areas that sit too close in color (keyword vs function name, `return` vs `if`, strings vs calls) and for related roles that drift apart, with the original overload hues as the reference.
+All of them are generated from OKLCH palettes in [scripts/build-themes.mjs](scripts/build-themes.mjs); edit the palette and run `bun run build` to regenerate the generated JSON files. `bun run audit` checks every palette for low-contrast roles, for syntax areas that sit too close in color (keyword vs function name, `return` vs `if`, strings vs calls) and for related roles that drift apart, with the original overload hues as the reference. `bun test` validates all 48 themes and the runtime tweak engine.
 
 ### Layout
 
@@ -84,12 +84,12 @@ VS Code has no API for adjusting a color theme at runtime, so the settings are a
 - `false` (default): the extension rewrites its own theme files from the shipped originals and asks you to reload the window. Your `settings.json` stays untouched. With every setting back at its default the original files are restored exactly as shipped. After an extension update your settings are applied again on the next start, with the same reload prompt.
 - `true`: the theme files stay as shipped and the tweaks for the active theme are written to your user `workbench.colorCustomizations`, `editor.tokenColorCustomizations` and `editor.semanticTokenColorCustomizations` as a `"[overload …]"` block. Changes apply immediately, no reload, and the block moves along when you switch themes. The cost is a generated block in `settings.json` (a few dozen keys for `swapBackgrounds` / `borders`, a few hundred entries once `contrast` / `intensity` touch the syntax colors). Entries you wrote yourself in those settings, including in the same `[overload …]` block, are kept and win over the generated ones.
 
-### Default settings
+### Recommended companion settings
 
-Installing the theme sets these editor defaults (you can override any of them in your own `settings.json`):
+The theme does not override your editor settings on install. If you want the look from the screenshots, pair it with:
 
-- [Ubuntu Mono & Roboto Mono](https://github.com/lemeb/a-better-ligaturizer/tree/master/output-fonts) as editor / terminal fonts, just replace with whatever you like.
-- Font sizes, line height, zoom level, tree indent, activity bar at the bottom, minimap off, [Material Icon Theme](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme) icons, etc. See `configurationDefaults` in [package.json](package.json) for the full list.
+- [Ubuntu Mono & Roboto Mono](https://github.com/lemeb/a-better-ligaturizer/tree/master/output-fonts) as editor / terminal fonts.
+- [Material Icon Theme](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme) for file icons and `"workbench.activityBar.location": "bottom"` for the bottom activity bar strip.
 
 ### Optional UI tweaks (Custom UI Style)
 

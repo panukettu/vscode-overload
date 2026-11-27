@@ -6,7 +6,13 @@
 // - "together": roles of one family (function / method / library function /
 //   parameter) that must read as related, flagged when they drift apart
 // The original overload hues are audited first as the reference.
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import { palettes, buildTheme, syntax } from "./build-themes.mjs";
+
+const themesDir = join(dirname(fileURLToPath(import.meta.url)), "..", "themes");
 const hex2rgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(1 + i, 3 + i), 16) / 255);
 const alpha = (h) => (h.length === 9 ? parseInt(h.slice(7, 9), 16) / 255 : 1);
 const over = (fg, bg) => {
@@ -173,5 +179,43 @@ for (const p of [reference, ...palettes]) {
   console.log(
     "should relate:",
     far.map(([x, y, max, d]) => `${x}~${y} ${d.toFixed(3)}>${max}`).join(" | ") || "ok",
+  );
+}
+
+const uiPairs = [
+  ["foreground", "editor.background"],
+  ["editorLineNumber.foreground", "editor.background"],
+  ["tab.inactiveForeground", "editor.background"],
+  ["statusBar.foreground", "statusBar.background"],
+  ["sideBar.foreground", "sideBar.background"],
+  ["sideBarSectionHeader.foreground", "sideBar.background"],
+  ["descriptionForeground", "editor.background"],
+  ["editorInlayHint.foreground", "editor.background"],
+  ["editorGhostText.foreground", "editor.background"],
+  ["input.placeholderForeground", "input.background"],
+  ["breadcrumb.foreground", "editor.background"],
+  ["editorCodeLens.foreground", "editor.background"],
+  ["activityBarTop.inactiveForeground", "sideBar.background"],
+];
+
+for (const file of [
+  "overload-color-theme.json",
+  "overload-alt-color-theme.json",
+  "overload-vibrancy-color-theme.json",
+]) {
+  const th = JSON.parse(readFileSync(join(themesDir, file), "utf8"));
+  const ui = {};
+  for (const [k, bgk] of uiPairs) {
+    const fg = th.colors[k];
+    const bg = (th.colors[bgk] ?? th.colors["editor.background"]).slice(0, 7);
+    if (fg) ui[k] = contrast(fg, bg).toFixed(1);
+  }
+  console.log(`\n== ${th.name} (hand-written UI)`);
+  console.log(
+    "ui:",
+    Object.entries(ui)
+      .filter(([, v]) => Number(v) < 4.5)
+      .map(([k, v]) => `${k} ${v}`)
+      .join(" | ") || "all >= 4.5",
   );
 }

@@ -113,31 +113,47 @@ function addOwned(s, label, diff) {
 
   if (Object.keys(diff.colors).length) {
     out.colors = isObj(out.colors) ? out.colors : {};
-    const block = isObj(out.colors[scope]) ? out.colors[scope] : (out.colors[scope] = {});
+    const hadBlock = isObj(out.colors[scope]);
+    const block = hadBlock ? out.colors[scope] : (out.colors[scope] = {});
+    let addedColor = false;
     for (const [k, v] of Object.entries(diff.colors)) {
       if (k in block) continue;
       owned.colors[k] = null;
       block[k] = v;
+      addedColor = true;
     }
-    any = true;
+    if (addedColor) any = true;
+    else if (!hadBlock && !Object.keys(block).length) delete out.colors[scope];
   }
   if (diff.rules.length) {
     out.tokens = isObj(out.tokens) ? out.tokens : {};
     const block = isObj(out.tokens[scope]) ? out.tokens[scope] : (out.tokens[scope] = {});
+    const existing = Array.isArray(block.textMateRules) ? block.textMateRules : [];
     // later rules win, so the user's own rules stay after ours
-    block.textMateRules = [...diff.rules, ...(block.textMateRules ?? [])];
+    block.textMateRules = [...diff.rules, ...existing];
     any = true;
   }
   if (Object.keys(diff.semantic).length) {
     out.semantic = isObj(out.semantic) ? out.semantic : {};
-    const block = isObj(out.semantic[scope]) ? out.semantic[scope] : (out.semantic[scope] = {});
-    block.rules = isObj(block.rules) ? block.rules : {};
+    const hadBlock = isObj(out.semantic[scope]);
+    const block = hadBlock ? out.semantic[scope] : (out.semantic[scope] = {});
+    const hadRules = isObj(block.rules);
+    block.rules = hadRules ? block.rules : {};
+    let addedSem = false;
     for (const [k, v] of Object.entries(diff.semantic)) {
       if (k in block.rules) continue;
       owned.semantic[k] = null;
       block.rules[k] = v;
+      addedSem = true;
     }
-    any = true;
+    if (addedSem) any = true;
+    else {
+      if (!hadRules && !Object.keys(block.rules).length) delete block.rules;
+      if (!hadBlock && !Object.keys(block).length) delete out.semantic[scope];
+    }
+  }
+  for (const k of /** @type {const} */ (["colors", "tokens", "semantic"])) {
+    if (isObj(out[k]) && !Object.keys(out[k]).length) out[k] = undefined;
   }
   return { settings: out, owned: any ? owned : undefined };
 }

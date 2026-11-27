@@ -43,6 +43,23 @@ function writeAtomic(file, text) {
 }
 
 /**
+ * Remove backup directories left behind by older extension versions.
+ * @param {string} root
+ * @param {string} keepVersion
+ */
+function pruneOldBackups(root, keepVersion) {
+  try {
+    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name !== keepVersion) {
+        fs.rmSync(path.join(root, entry.name), { recursive: true, force: true });
+      }
+    }
+  } catch {
+    // non-fatal: ignore cleanup errors
+  }
+}
+
+/**
  * Bring every theme file in line with `cfg`.
  * @param {vscode.ExtensionContext} context
  * @param {import("./tweaks").OverloadConfig} cfg
@@ -52,8 +69,11 @@ function syncFiles(context, cfg) {
   const pkg = context.extension.packageJSON;
   /** @type {{ label: string, path: string }[]} */
   const themes = pkg.contributes?.themes ?? [];
-  const baseDir = path.join(context.globalStorageUri.fsPath, "base", String(pkg.version));
+  const version = String(pkg.version);
+  const baseRoot = path.join(context.globalStorageUri.fsPath, "base");
+  const baseDir = path.join(baseRoot, version);
   fs.mkdirSync(baseDir, { recursive: true });
+  pruneOldBackups(baseRoot, version);
   const active = vscode.workspace.getConfiguration("workbench").get("colorTheme");
 
   let activeChanged = false;
@@ -133,15 +153,35 @@ async function syncCustomizations(context, cfg, pristine) {
   await context.globalState.update(OWNED_STATE, nextOwned);
 }
 
-/** @param {vscode.ExtensionContext} context */
-async function run(context) {
+/**
+ * @param {vscode.ExtensionContext} context
+ * @param {boolean} themeSwitchOnly
+ * @param {Map<string, string> | null} cachedPristine
+ * @returns {Promise<Map<string, string> | null>}
+ */
+async function run(context, themeSwitchOnly, cachedPristine) {
   const settings = vscode.workspace.getConfiguration(SECTION);
   const cfg = normalize(settings);
   const live = settings.get(LIVE_KEY) === true;
 
-  // live mode keeps the files pristine; switching modes back and forth swaps
-  // which of the two carries the tweaks
-  const { activeChanged, failed, pristine } = syncFiles(context, live ? DEFAULTS : cfg);
+  // Switching themes only affects live mode; skip re-scanning all theme files
+  // on disk so arrow-key previewing in the theme picker stays instant.
+  if (themeSwitchOnly && !live) return cachedPristine;
+
+  let activeChanged = false;
+  /** @type {string[]} */
+  const failed = [];
+  let pristine = cachedPristine;
+
+  if (!themeSwitchOnly || !pristine) {
+    // live mode keeps the files pristine; switching modes back and forth swaps
+    // which of the two carries the tweaks
+    const res = syncFiles(context, live ? DEFAULTS : cfg);
+    activeChanged = res.activeChanged;
+    failed.push(...res.failed);
+    pristine = res.pristine;
+  }
+
   try {
     await syncCustomizations(context, live ? cfg : null, pristine);
   } catch (err) {
@@ -168,6 +208,7 @@ async function run(context) {
         if (pick === reload) vscode.commands.executeCommand("workbench.action.reloadWindow");
       });
   }
+  return pristine;
 }
 
 /** @param {vscode.ExtensionContext} context */
@@ -180,6 +221,9 @@ function activate(context) {
   // each run is given up on after a while.
   let running = false;
   let again = false;
+  let pendingFull = true;
+  /** @type {Map<string, string> | null} */
+  let cachedPristine = null;
   const kick = async () => {
     if (running) {
       again = true;
@@ -189,10 +233,14 @@ function activate(context) {
     try {
       do {
         again = false;
+        const themeSwitchOnly = !pendingFull;
+        pendingFull = false;
         /** @type {NodeJS.Timeout | undefined} */
         let guard;
         await Promise.race([
-          run(context),
+          run(context, themeSwitchOnly, cachedPristine).then((p) => {
+            cachedPristine = p;
+          }),
           new Promise((_, reject) => {
             guard = setTimeout(() => reject(new Error("run timed out")), 15000);
           }),
@@ -204,21 +252,24 @@ function activate(context) {
       running = false;
     }
   };
-  const schedule = (delay) => {
+  const schedule = (delay, full) => {
+    if (full) pendingFull = true;
     clearTimeout(timer);
     timer = setTimeout(kick, delay);
   };
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((e) => {
       // the settings UI fires on every keystroke in a number field
-      if (e.affectsConfiguration(SECTION)) schedule(400);
-      // live mode follows the active theme
-      else if (e.affectsConfiguration("workbench.colorTheme")) schedule(50);
+      if (e.affectsConfiguration(SECTION)) schedule(400, true);
+      // live mode follows the active theme without re-reading every theme file
+      else if (e.affectsConfiguration("workbench.colorTheme")) {
+        if (vscode.workspace.getConfiguration(SECTION).get(LIVE_KEY) === true) schedule(50, false);
+      }
     }),
     { dispose: () => clearTimeout(timer) },
   );
   // after an install / update the theme files are pristine again
-  schedule(0);
+  schedule(0, true);
 }
 
 function deactivate() {}

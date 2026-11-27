@@ -4,6 +4,9 @@
 .gitignore
 vsc-extension-quickstart.md
 scripts/**
+test/**
+AGENTS.md
+*.vsix
 **.config.mts
 *.lock
 new-themes
