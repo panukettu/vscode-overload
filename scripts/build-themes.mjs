@@ -2970,8 +2970,8 @@ function semanticTokenColors(p) {
   const s = t.sol;
   return {
     // TypeScript / JavaScript. `variable`, `parameter` and `property` are left
-    // to TextMate on purpose: package.json maps their declaration/local
-    // variants to custom scopes that the tokenColors below style.
+    // to TextMate on purpose so context/depth-dependent tokenColors (such as
+    // alternating nested object-literal keys) stay intact.
     class: t.class,
     "class.declaration": lift(t.class),
     "class.defaultLibrary": t.supportClass,

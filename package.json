@@ -273,42 +273,6 @@
         "path": "./themes/overload-verdigris-borderless-color-theme.json"
       }
     ],
-    "semanticTokenScopes": [
-      {
-        "scopes": {
-          "variable.declaration.readonly.local": [
-            "meta.block meta.definition.variable variable.other.constant"
-          ],
-          "variable.declaration.local": [
-            "meta.block meta.definition.variable entity.name.variable"
-          ],
-          "variable.declaration": [
-            "meta.definition.variable variable.other.readwrite"
-          ],
-          "variable.readonly.local": [
-            "meta.block variable.local.constant"
-          ],
-          "variable.local": [
-            "variable.local.readwrite"
-          ],
-          "method.defaultLibrary": [
-            "support.method"
-          ],
-          "parameter": [
-            "meta.block variable.parameter"
-          ],
-          "parameter.declaration": [
-            "meta.parameters variable.parameter"
-          ],
-          "property.declaration": [
-            "meta.object.member meta.objectliteral",
-            "meta.object-literal.key",
-            "meta.definition.property variable.object.property",
-            "meta.property"
-          ]
-        }
-      }
-    ],
     "configuration": {
       "title": "overload",
       "properties": {

@@ -63,6 +63,13 @@ describe("theme files integrity", () => {
     expect(themes.length).toBe(48);
   });
 
+  test("semanticTokenScopes does not override nested object-literal keys", () => {
+    for (const entry of pkg.contributes.semanticTokenScopes ?? []) {
+      expect(entry.scopes?.["property.declaration"]).toBeUndefined();
+      expect(entry.scopes?.property).toBeUndefined();
+    }
+  });
+
   for (const entry of themes) {
     test(`${entry.label} is valid, complete, and clean`, () => {
       const fullPath = join(root, entry.path);
