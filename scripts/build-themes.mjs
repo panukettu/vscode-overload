@@ -1418,8 +1418,8 @@ const gemini = (() => {
 
 // JADE. Deep-green chrome lit by mint (reference: new-themes/theme-a.png):
 // a lush jade-green side column over a forest-black editor, mint keywords,
-// gold-yellow functions, sky-blue strings, orchid numbers, aqua branches,
-// lilac properties and warm apricot keys. Accent mint.
+// seafoam-teal branches and imports, gold-yellow functions, periwinkle-blue
+// strings, orchid numbers, lilac properties and warm apricot keys. Accent mint.
 const jade = (() => {
   const bg = (L) => oklch(L, 0.018, 172);
   const c = {
@@ -1452,16 +1452,16 @@ const jade = (() => {
   };
   const t = syntax(
     {
-      storage: [156, 0.035, 1.0],
+      storage: [156, 0.04, 1.0],
       flow: 342,
-      branch: 228,
+      branch: 180,
       call: [86, 0.005, 0.78],
-      type: 196,
+      type: 214,
       class: 122,
       ns: 142,
       member: [312, -0.02, 1.5],
       key: 48,
-      string: 266,
+      string: 262,
       templ: 340,
       number: 328,
       constant: 295,
@@ -1473,6 +1473,7 @@ const jade = (() => {
   return {
     name: "overload jade",
     slug: "jade",
+    tonal: true,
     ...c,
     grey: c.mute,
     t,
@@ -1601,8 +1602,8 @@ const nebula = (() => {
 
 // ASH. Minimal grey-on-grey with lime and lavender ink (reference:
 // new-themes/theme-c.png): clean neutral-grey chrome, lavender keywords,
-// chartreuse-lime functions, sage strings, sky numbers, warm stone properties
-// and restrained saturation across the board.
+// periwinkle branches and imports, chartreuse-lime functions, sage strings,
+// ice-sky numbers, warm stone properties and restrained saturation.
 const ash = (() => {
   const bg = (L) => oklch(L, 0.004, 120);
   const c = {
@@ -1632,18 +1633,18 @@ const ash = (() => {
   };
   const t = syntax(
     {
-      storage: 294,
+      storage: 292,
       flow: 348,
-      branch: 224,
+      branch: 262,
       call: [118, 0.03, 0.92],
-      type: 196,
+      type: 188,
       class: 72,
       ns: 158,
       member: [85, 0.0, 0.65],
       key: 48,
-      string: [148, 0.01, 0.6],
+      string: [144, 0.01, 0.52],
       templ: 290,
-      number: 262,
+      number: 215,
       constant: 318,
       warm: 120,
       object: 95,
@@ -1653,6 +1654,7 @@ const ash = (() => {
   return {
     name: "overload ash",
     slug: "ash",
+    tonal: true,
     ...c,
     grey: c.mute,
     t,
@@ -1689,9 +1691,9 @@ const ash = (() => {
 })();
 
 // AMETHYST. Violet ink on a violet-black (reference: new-themes/theme-d.png):
-// Aura-inspired purple keywords and accent, warm peach-gold functions, neon
-// mint strings, pink-lilac properties, cobalt branches, ice-aqua types and
-// orchid numbers.
+// Aura-inspired purple keywords and accent, iris-indigo branches and imports,
+// warm peach-gold functions, neon mint strings, pink-lilac properties,
+// ice-aqua types and orchid numbers.
 const amethyst = (() => {
   const bg = (L) => oklch(L, 0.015, 285);
   const c = {
@@ -1724,19 +1726,19 @@ const amethyst = (() => {
   };
   const t = syntax(
     {
-      storage: 294,
+      storage: 296,
       flow: 342,
-      branch: 224,
+      branch: 262,
       call: [76, 0, 0.8],
-      type: 194,
+      type: 205,
       class: 102,
       ns: 138,
       member: [330, -0.02, 1.4],
       key: 30,
       string: [168, 0.04, 0.76],
       templ: 332,
-      number: 318,
-      constant: 272,
+      number: 320,
+      constant: 282,
       warm: 285,
       object: 90,
     },
@@ -1745,6 +1747,7 @@ const amethyst = (() => {
   return {
     name: "overload amethyst",
     slug: "amethyst",
+    tonal: true,
     ...c,
     grey: c.mute,
     t,
@@ -1781,9 +1784,9 @@ const amethyst = (() => {
 })();
 
 // CANOPY. Deep NVIDIA forest-black (reference: new-themes/theme-e.png):
-// vivid green keywords, bright chartreuse-lime functions, emerald strings,
-// warm gold numbers, teal branches, sky types, sunlit amber keys and crisp
-// orchid classes.
+// vivid NVIDIA lime-green keywords, deep emerald branches and sage-mint
+// imports, bright chartreuse functions, emerald-leaf strings, warm amber flow,
+// warm gold numbers, apricot keys and pale sage properties.
 const canopy = (() => {
   const bg = (L) => oklch(L, 0.014, 148);
   const c = {
@@ -1813,27 +1816,28 @@ const canopy = (() => {
   };
   const t = syntax(
     {
-      storage: 142,
-      flow: 348,
-      branch: 204,
-      call: [112, 0.025, 0.86],
-      type: 244,
-      class: 288,
-      ns: 175,
-      member: [175, 0.0, 0.85],
-      key: 46,
-      string: [164, 0.02, 0.92],
-      templ: 348,
-      number: 78,
-      constant: 312,
-      warm: 145,
-      object: 95,
+      storage: [132, 0.04, 1.0],
+      flow: 56,
+      branch: 156,
+      call: [106, 0.03, 0.85],
+      type: 205,
+      class: 295,
+      ns: 174,
+      member: [168, 0.01, 0.8],
+      key: 36,
+      string: [152, 0.02, 0.85],
+      templ: 56,
+      number: 82,
+      constant: 315,
+      warm: 142,
+      object: 112,
     },
     { comment: a(c.mute, 0xd9), dim: oklch(0.62, 0.02, 148), fg: c.fg, fg1: c.fg1 },
   );
   return {
     name: "overload canopy",
     slug: "canopy",
+    tonal: true,
     ...c,
     grey: c.mute,
     t,
@@ -1847,7 +1851,7 @@ const canopy = (() => {
     info: c.sky,
     success: c.emerald,
     gitModified: c.teal,
-    bracket: [c.lime, c.gold, c.teal],
+    bracket: [c.lime, c.gold, c.emerald],
     terminal: {
       black: bg(0.31),
       red: c.red,
@@ -1869,9 +1873,11 @@ const canopy = (() => {
   };
 })();
 
-// MOSS. Organic woodland dark on a forest-black workbench: chartreuse-moss
-// keywords, luminous jade-mint functions, sunlit olive-lime strings, golden
-// ochre keys, rain-sky branches, twilight-periwinkle types and rose flow.
+// MOSS. NVIDIA Green Pro on a higher-contrast forest-black workbench
+// (reference: new-themes/theme-e.png): chartreuse-green keywords, deep forest
+// branches and soft sage-mint imports, sunlit pastel-chartreuse functions,
+// warm olive-lime strings, amber flow, golden numbers, warm peach keys and
+// crisp sky-cyan types.
 const moss = (() => {
   const bg = (L) => oklch(L, 0.012, 145);
   const c = {
@@ -1903,27 +1909,28 @@ const moss = (() => {
   };
   const t = syntax(
     {
-      storage: 132,
-      flow: 356,
-      branch: 214,
-      call: 172,
-      type: 258,
-      class: 98,
-      ns: 145,
-      member: 148,
-      key: 74,
-      string: 112,
-      templ: 356,
-      number: 325,
-      constant: 295,
-      warm: 140,
-      object: 95,
+      storage: [136, 0.035, 1.0],
+      flow: 56,
+      branch: 152,
+      call: [100, 0.04, 0.82],
+      type: 215,
+      class: 298,
+      ns: 172,
+      member: [165, 0.01, 0.78],
+      key: 36,
+      string: [122, 0.025, 0.76],
+      templ: 56,
+      number: 78,
+      constant: 312,
+      warm: 138,
+      object: 112,
     },
     { comment: a(c.mute, 0xd9), dim: oklch(0.62, 0.025, 145), fg: c.fg, fg1: c.fg1 },
   );
   return {
     name: "overload moss",
     slug: "moss",
+    tonal: true,
     ...c,
     grey: c.mute,
     t,
@@ -1937,7 +1944,7 @@ const moss = (() => {
     info: c.blue,
     success: c.green,
     gitModified: c.cyan,
-    bracket: [c.chartreuse, c.rose, c.blue],
+    bracket: [c.lime, c.amber, c.green],
     terminal: {
       black: bg(0.31),
       red: c.red,

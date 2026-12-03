@@ -33,12 +33,12 @@ Twenty-one variants that step away from the green accent. Each comes as a regula
 - **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, amber types, light-blue strings, blue accent.
 - **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, amber types, lemon classes, green strings.
 - **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, lemon classes, amber strings, magenta literals.
-- **overload jade** (reference: Green Enjoyer): deep-green side column on a forest-black editor, mint keywords, gold functions, sky-blue strings, orchid numbers, lilac properties.
+- **overload jade** (reference: Green Enjoyer): deep-green side column on a forest-black editor, mint keywords, seafoam branches and imports, gold functions, periwinkle strings, orchid numbers, lilac properties.
 - **overload nebula** (reference: Tokyo Shades): deep-space violet with neon ink: electric-violet keywords, neon-mint functions, electric-lime strings, magenta numbers.
-- **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, chartreuse-lime functions, muted sage strings, periwinkle numbers.
-- **overload amethyst** (reference: Aura): violet-black, purple keywords, peach-gold functions, neon-mint strings, orchid numbers, pink-lilac properties.
-- **overload canopy** (reference: NVIDIA Green Pro): deep forest-black, vivid green keywords, chartreuse-lime functions, emerald strings, warm gold numbers.
-- **overload moss**: organic woodland dark on a forest-black workbench: chartreuse keywords, jade-aqua functions, olive-lime strings, golden-ochre keys, twilight-blue types.
+- **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, periwinkle branches and imports, chartreuse-lime functions, muted sage strings, ice-sky numbers.
+- **overload amethyst** (reference: Aura): violet-black, purple keywords, iris-indigo branches and imports, peach-gold functions, neon-mint strings, orchid numbers, pink-lilac properties.
+- **overload canopy** (reference: NVIDIA Green Pro): deep forest-black, NVIDIA lime-green keywords, emerald branches and sage-mint imports, chartreuse functions, emerald strings, amber control flow, warm gold numbers.
+- **overload moss** (reference: NVIDIA Green Pro): NVIDIA Green Pro palette on a higher-contrast forest-black workbench: green keywords and sage-mint imports, sunlit chartreuse functions, olive-lime strings, amber control flow, warm gold numbers.
 - **overload oxide**: copper and its patina. An oxblood-brown black with warm cream text, verdigris keywords and accent, copper-amber functions, steel-blue types, brass classes, patina green strings, lilac numbers.
 - **overload garnet**: wine-black with a warm red cast and a coral accent.
 - **overload verdigris**: deep patina teal-black with burnished copper keywords, verdigris functions, parchment-lime strings, sea-glass types and antique-gold keys.

@@ -136,6 +136,19 @@ const reference = {
     { comment: "#ADADAD91", dim: "#888888", fg: "#bfbdb6", fg1: "#e6e1cf" },
   ),
 };
+// Tonal reference palettes intentionally keep keywords/branches/imports (or
+// green-led roles) within a tighter hue family; relax only those wide-wheel
+// thresholds while keeping every contrast and collision guard strict.
+const tonalMin = {
+  "keyword~conditional": 0.06,
+  "keywordImport~keyword": 0.06,
+  "keyword~function": 0.09,
+  "keyword~string": 0.06,
+  "function~string": 0.07,
+  "conditional~function": 0.09,
+};
+const apartMin = (p, x, y, min) => (p.tonal ? (tonalMin[`${x}~${y}`] ?? min) : min);
+
 for (const p of [reference, ...palettes]) {
   const ref = p === reference;
   const th = ref ? null : buildTheme(p, false);
@@ -170,7 +183,7 @@ for (const p of [reference, ...palettes]) {
       ui[k] = contrast(th.colors[k], th.colors[bgk]).toFixed(1);
     }
   const close = apart
-    .map(([x, y, min]) => [x, y, min, dE(p.t[x], p.t[y], bg)])
+    .map(([x, y, min]) => [x, y, apartMin(p, x, y, min), dE(p.t[x], p.t[y], bg)])
     .filter(([, , min, d]) => d < min);
   const far = together
     .map(([x, y, max]) => [x, y, max, dE(p.t[x], p.t[y], bg)])
