@@ -130,10 +130,18 @@ function main() {
     }
   }
 
+  let vsceCmd = ["vsce"];
   if (!opts.dryRun) {
-    const vsceCheck = capture("vsce", ["--version"]);
-    if (vsceCheck.status !== 0) {
-      throw new Error("`vsce` not found in PATH. Install `@vscode/vsce` first.");
+    const vsceCheck = spawnSync("vsce", ["--version"], { cwd: root, encoding: "utf8" });
+    if (vsceCheck.error || vsceCheck.status !== 0) {
+      const bunxCheck = spawnSync("bunx", ["@vscode/vsce", "--version"], {
+        cwd: root,
+        encoding: "utf8",
+      });
+      if (bunxCheck.error || bunxCheck.status !== 0) {
+        throw new Error("`vsce` not found in PATH and `bunx @vscode/vsce` failed.");
+      }
+      vsceCmd = ["bunx", "@vscode/vsce"];
     }
   }
 
@@ -154,14 +162,14 @@ function main() {
     run("bun", ["run", "lint"], opts);
     run("bun", ["test"], opts);
     run("bun", ["run", "audit"], opts);
-    run("vsce", ["package", "--out", vsix], opts);
+    run(vsceCmd[0], [...vsceCmd.slice(1), "package", "--out", vsix], opts);
 
     if (!opts.dryRun && !existsSync(join(root, vsix))) {
       throw new Error(`Expected package file was not created: ${vsix}`);
     }
 
     // Publish to both extension registries
-    run("vsce", ["publish", "--packagePath", vsix], opts);
+    run(vsceCmd[0], [...vsceCmd.slice(1), "publish", "--packagePath", vsix], opts);
     publishedAny = true;
 
     try {
