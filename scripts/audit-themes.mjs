@@ -81,7 +81,18 @@ const apart = [
   ["class", "string", 0.08],
   ["objectKey", "string", 0.08],
   ["objectKey", "property", 0.08],
+  ["objectKey", "objectKeyNested", 0.08],
+  ["objectKey", "typePrimitive", 0.09],
+  ["objectKey", "keywordImport", 0.08],
+  ["objectKeyNested", "control", 0.08],
+  ["objectKeyNested", "string", 0.08],
+  ["keyword", "string", 0.09],
+  ["type", "typePrimitive", 0.08],
   ["number", "string", 0.08],
+  ["number", "constant", 0.08],
+  ["number", "typePrimitive", 0.08],
+  ["string", "constant", 0.08],
+  ["function", "method", 0.008],
   ["parameter", "variableLocal", 0.08],
   ["property", "variable", 0.04],
   ["templateExpr", "string", 0.12],
@@ -94,8 +105,10 @@ const together = [
   ["function", "paramTypeAnnot", 0.13],
   ["type", "typeSupport", 0.08],
   ["type", "typeParam", 0.09],
+  ["class", "supportClass", 0.18],
   ["control", "modifier", 0.1],
   ["control", "async", 0.1],
+  ["objectKey", "objectKeyNested", 0.2],
   ["conditional", "keywordImport", 0.12],
   ["objectKey", "attribute", 0.05],
 ];
@@ -163,6 +176,11 @@ for (const p of [reference, ...palettes]) {
     .map(([x, y, max]) => [x, y, max, dE(p.t[x], p.t[y], bg)])
     .filter(([, , max, d]) => d > max);
   console.log(`\n== ${p.name}`);
+  if (!ref) {
+    const bgDiff = dE(th.colors["editor.background"], th.colors["sideBar.background"], bg);
+    const bgFlag = bgDiff < 0.042 || bgDiff > 0.06 ? " (OUT OF RANGE)" : "";
+    console.log(`bg separation (editor vs sideBar): ${bgDiff.toFixed(3)}${bgFlag}`);
+  }
   console.log("low contrast tokens:", low.length ? low.join(" | ") : "none");
   if (!ref)
     console.log(
