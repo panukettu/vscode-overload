@@ -166,6 +166,8 @@ function syntax(h, o) {
   const control = F(0.705, 0.19);
   const conditional = B(0.74, 0.15);
   const fn = C(0.875, 0.215);
+  const keyShift = h.keyShift ?? -16;
+  const keyDir = Math.sign(keyShift) || -1;
   const objectKey = Y(0.86, 0.135);
   const tint = W(0.908, 0.041);
   const obj = O(0.975, 0.075);
@@ -228,11 +230,11 @@ function syntax(h, o) {
     // members: object keys and nested keys share one family, stepping deeper
     property: P(0.861, 0.07),
     objectKey,
-    objectKeyNested: Y(0.735, 0.155, -16),
-    supportVariable: Y(0.77, 0.145, -18),
-    jsxEmbeddedVar: Y(0.88, 0.11, 5),
-    attribute: Y(0.845, 0.152, 3),
-    decorator: Y(0.805, 0.095, -6),
+    objectKeyNested: Y(0.735, 0.155, keyShift),
+    supportVariable: Y(0.77, 0.145, keyDir * 18),
+    jsxEmbeddedVar: Y(0.88, 0.11, -keyDir * 5),
+    attribute: Y(0.845, 0.152, -keyDir * 3),
+    decorator: Y(0.805, 0.095, keyDir * 6),
     // literals
     string: Str(0.841, 0.24),
     stringPunct: Str(0.95, 0.15, -15),
@@ -796,7 +798,7 @@ const abyss = (() => {
 
 // SOLAR. Sunset neon on a dark neutral: warm off-white text. Pink storage,
 // purple flow, blue branches, tangerine functions, cyan types, lemon classes,
-// mint keys, rose strings, violet numbers. Accent tangerine.
+// sunset-gold keys, rose strings, violet numbers. Accent tangerine.
 const solar = (() => {
   const bg = (L) => oklch(L, 0.009, 40);
   const c = {
@@ -826,18 +828,18 @@ const solar = (() => {
   };
   const t = syntax(
     {
-      storage: 338,
-      flow: 305,
-      branch: 245,
-      call: 62,
+      storage: 330,
+      flow: 296,
+      branch: 236,
+      call: [52, 0.02, 0.95],
       type: 195,
-      class: 100,
-      ns: 130,
+      class: 122,
+      ns: 145,
       member: 290,
-      key: 158,
-      string: 18,
+      key: 90,
+      string: 10,
       templ: 325,
-      number: 280,
+      number: 276,
       constant: 315,
       warm: 45,
       object: 90,
@@ -886,7 +888,7 @@ const solar = (() => {
 
 // BLUSH. The warm pink take: a rose-tinted charcoal, warm cream whites and
 // dusty coral-rose on functions. Gold storage, magenta flow, blue branches,
-// lilac types, aqua keys, green strings, sky numbers.
+// lilac types, champagne-peach keys, soft sage strings, sky numbers.
 const blush = (() => {
   const bg = (L) => oklch(L, 0.016, 352);
   const c = {
@@ -920,8 +922,9 @@ const blush = (() => {
       class: 100,
       ns: 140,
       member: 320,
-      key: 178,
-      string: 138,
+      key: 52,
+      keyShift: -14,
+      string: [150, 0, 0.68],
       number: 205,
       constant: 305,
       warm: 20,
@@ -1145,7 +1148,7 @@ const ocean = (() => {
 
 // PRIMER. GitHub Dark lineage: the #0d1117 navy-black with a darker side
 // bar, grey-blue text, coral storage, pink-red flow, sky branches, purple
-// functions, amber types, green keys, light-blue strings.
+// functions, ice-cyan types, warm gold keys, light-blue strings.
 const primer = (() => {
   const bg = (L) => oklch(L, 0.012, 255);
   const c = {
@@ -1173,16 +1176,16 @@ const primer = (() => {
     {
       storage: 25,
       flow: 358,
-      branch: 212,
+      branch: 215,
       call: 295,
-      type: 68,
+      type: 192,
       class: 98,
       ns: 140,
       member: 215,
-      key: 152,
+      key: 76,
       string: 245,
       templ: 350,
-      number: 192,
+      number: 156,
       constant: 322,
       warm: 250,
       object: 90,
@@ -1230,8 +1233,8 @@ const primer = (() => {
 })();
 
 // GEIST. Vercel lineage: a true neutral black, neutral greys, near-white
-// text, blue functions, pink storage, purple flow, teal branches, amber
-// types, lemon classes, orange keys, green strings.
+// text, blue functions, pink storage, purple flow, teal branches, ice-cyan
+// types, lemon classes, amber keys, green strings.
 const geist = (() => {
   const bg = (L) => oklch(L, 0, 0);
   const c = {
@@ -1260,13 +1263,13 @@ const geist = (() => {
       flow: 318,
       branch: 188,
       call: 252,
-      type: 75,
+      type: 214,
       class: 100,
       ns: 125,
       member: 290,
-      key: 42,
+      key: 74,
       string: 148,
-      number: 208,
+      number: 170,
       constant: 288,
       warm: 0,
       object: 95,
@@ -1314,9 +1317,9 @@ const geist = (() => {
 })();
 
 // GEMINI. Google Gemini code-block lineage: a soft neutral grey surface with a
-// faint cool cast, periwinkle-violet storage, magenta-violet flow, blue
-// branches, soft green functions (#ade676), orange types, lemon classes, amber strings,
-// magenta literals.
+// faint cool cast, periwinkle-violet storage, magenta-violet flow, cyan-sky
+// branches, soft green functions (#ade676), orange types, lemon classes,
+// ice-blue keys, amber strings, magenta literals.
 const gemini = (() => {
   const bg = (L) => oklch(L, 0.005, 265);
   const c = {
@@ -1343,13 +1346,14 @@ const gemini = (() => {
     {
       storage: 290,
       flow: 332,
-      branch: 220,
+      branch: 192,
       call: [131, -0.014, 0.716],
       type: 38,
       class: 102,
       ns: 158,
-      member: 268,
-      key: 184,
+      member: 282,
+      key: [246, 0, 0.95],
+      keyShift: 14,
       string: 80,
       templ: 325,
       number: 354,
@@ -1419,7 +1423,7 @@ const gemini = (() => {
 // JADE. Deep-green chrome lit by mint (reference: new-themes/theme-a.png):
 // a lush jade-green side column over a forest-black editor, mint keywords,
 // seafoam-teal branches and imports, gold-yellow functions, periwinkle-blue
-// strings, orchid numbers, lilac properties and warm apricot keys. Accent mint.
+// strings, orchid numbers, lilac properties and celadon-jade keys. Accent mint.
 const jade = (() => {
   const bg = (L) => oklch(L, 0.018, 172);
   const c = {
@@ -1460,7 +1464,8 @@ const jade = (() => {
       class: 122,
       ns: 142,
       member: [312, -0.02, 1.5],
-      key: 48,
+      key: [138, 0, 0.92],
+      keyShift: 18,
       string: 262,
       templ: 340,
       number: 328,
@@ -1603,7 +1608,7 @@ const nebula = (() => {
 // ASH. Minimal grey-on-grey with lime and lavender ink (reference:
 // new-themes/theme-c.png): clean neutral-grey chrome, lavender keywords,
 // periwinkle branches and imports, chartreuse-lime functions, sage strings,
-// ice-sky numbers, warm stone properties and restrained saturation.
+// ice-sky numbers, muted sand-gold keys and restrained saturation.
 const ash = (() => {
   const bg = (L) => oklch(L, 0.004, 120);
   const c = {
@@ -1638,10 +1643,11 @@ const ash = (() => {
       branch: 262,
       call: [118, 0.03, 0.92],
       type: 188,
-      class: 72,
+      class: 342,
       ns: 158,
-      member: [85, 0.0, 0.65],
-      key: 48,
+      member: [240, 0.01, 0.55],
+      key: [76, 0, 0.72],
+      keyShift: -14,
       string: [144, 0.01, 0.52],
       templ: 290,
       number: 215,
@@ -1693,7 +1699,7 @@ const ash = (() => {
 // AMETHYST. Violet ink on a violet-black (reference: new-themes/theme-d.png):
 // Aura-inspired purple keywords and accent, iris-indigo branches and imports,
 // warm peach-gold functions, neon mint strings, pink-lilac properties,
-// ice-aqua types and orchid numbers.
+// crystal ice-blue keys, ice-aqua types and orchid numbers.
 const amethyst = (() => {
   const bg = (L) => oklch(L, 0.015, 285);
   const c = {
@@ -1730,12 +1736,13 @@ const amethyst = (() => {
       flow: 342,
       branch: 262,
       call: [76, 0, 0.8],
-      type: 205,
+      type: 195,
       class: 102,
       ns: 138,
       member: [330, -0.02, 1.4],
-      key: 30,
-      string: [168, 0.04, 0.76],
+      key: [222, 0, 0.95],
+      keyShift: 16,
+      string: [164, 0.04, 0.76],
       templ: 332,
       number: 320,
       constant: 282,
@@ -1786,7 +1793,7 @@ const amethyst = (() => {
 // CANOPY. Deep NVIDIA forest-black (reference: new-themes/theme-e.png):
 // vivid NVIDIA lime-green keywords, deep emerald branches and sage-mint
 // imports, bright chartreuse functions, emerald-leaf strings, warm amber flow,
-// warm gold numbers, apricot keys and pale sage properties.
+// sunlit canopy-gold keys, eucalyptus-aqua numbers and pale sage properties.
 const canopy = (() => {
   const bg = (L) => oklch(L, 0.014, 148);
   const c = {
@@ -1817,17 +1824,17 @@ const canopy = (() => {
   const t = syntax(
     {
       storage: [132, 0.04, 1.0],
-      flow: 56,
+      flow: 38,
       branch: 156,
-      call: [106, 0.03, 0.85],
-      type: 205,
+      call: [112, 0.03, 0.85],
+      type: 212,
       class: 295,
       ns: 174,
       member: [168, 0.01, 0.8],
-      key: 36,
+      key: 82,
       string: [152, 0.02, 0.85],
-      templ: 56,
-      number: 82,
+      templ: 38,
+      number: 184,
       constant: 315,
       warm: 142,
       object: 112,
@@ -1876,7 +1883,7 @@ const canopy = (() => {
 // MOSS. NVIDIA Green Pro on a higher-contrast forest-black workbench
 // (reference: new-themes/theme-e.png): chartreuse-green keywords, deep forest
 // branches and soft sage-mint imports, sunlit pastel-chartreuse functions,
-// warm olive-lime strings, amber flow, golden numbers, warm peach keys and
+// warm olive-lime strings, amber flow, golden numbers, mint-jade keys and
 // crisp sky-cyan types.
 const moss = (() => {
   const bg = (L) => oklch(L, 0.012, 145);
@@ -1912,12 +1919,14 @@ const moss = (() => {
       storage: [136, 0.035, 1.0],
       flow: 56,
       branch: 152,
+      import: [141, -0.01, 0.88],
       call: [100, 0.04, 0.82],
-      type: 215,
+      type: 226,
       class: 298,
       ns: 172,
-      member: [165, 0.01, 0.78],
-      key: 36,
+      member: [95, 0.01, 0.55],
+      key: [179, 0.01, 0.92],
+      keyShift: 16,
       string: [122, 0.025, 0.76],
       templ: 56,
       number: 78,
@@ -2183,7 +2192,8 @@ const oxide = (() => {
       class: 96,
       ns: 130,
       member: 24,
-      key: 334,
+      key: [332, -0.01, 0.82],
+      keyShift: -14,
       string: 148,
       templ: 350,
       number: 304,

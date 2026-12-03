@@ -25,20 +25,20 @@ Twenty-one variants that step away from the green accent. Each comes as a regula
 - **overload graphite**: polished graphite and neon ink. Cool slate-black, coral keywords, pink control flow, violet functions, ice types, lemon classes, green strings.
 - **overload violet**: night orchid. Plum-black with a violet cast, orchid keywords, red-pink control flow, aqua functions, sky types, honey classes, apricot strings.
 - **overload abyss**: deep sea. A teal-navy background with real color in it, turquoise functions, coral keywords, gold types, magenta keys, seafoam strings.
-- **overload solar**: sunset neon on a dark neutral. Tangerine functions, pink keywords, purple control flow, cyan types, lemon classes, rose strings.
+- **overload solar**: sunset neon on a dark neutral. Tangerine functions, pink keywords, purple control flow, cyan types, sunset-gold keys, rose strings.
 - **overload pink**: a near-black with pinks for structure: hot pink keywords, magenta control flow, ice-cyan functions, lilac types, peach-gold strings.
-- **overload blush**: the warm pink take. Rose-tinted charcoal, coral-rose functions, gold keywords, magenta control flow, lilac types, green strings.
+- **overload blush**: the warm pink take. Rose-tinted charcoal, coral-rose functions, gold keywords, magenta control flow, lilac types, champagne-peach keys, soft sage strings.
 - **overload fuchsia**: the cold pink take. Near-black with a faint violet cast, fuchsia functions, violet keywords, red control flow, aqua types, green strings.
 - **overload ocean**: in the mold of Material's Deep Ocean. Deep navy-black, blue functions, purple keywords, red control flow, teal types, yellow classes, green strings, cyan accent.
-- **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, amber types, light-blue strings, blue accent.
-- **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, amber types, lemon classes, green strings.
-- **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, lemon classes, amber strings, magenta literals.
-- **overload jade** (reference: Green Enjoyer): deep-green side column on a forest-black editor, mint keywords, seafoam branches and imports, gold functions, periwinkle strings, orchid numbers, lilac properties.
+- **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, ice-cyan types, warm gold keys, light-blue strings, blue accent.
+- **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, ice-cyan types, amber keys, lemon classes, green strings.
+- **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, ice-blue keys, amber strings, magenta literals.
+- **overload jade** (reference: Green Enjoyer): deep-green side column on a forest-black editor, mint keywords, seafoam branches and imports, gold functions, celadon-jade keys, periwinkle strings, orchid numbers, lilac properties.
 - **overload nebula** (reference: Tokyo Shades): deep-space violet with neon ink: electric-violet keywords, neon-mint functions, electric-lime strings, magenta numbers.
-- **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, periwinkle branches and imports, chartreuse-lime functions, muted sage strings, ice-sky numbers.
-- **overload amethyst** (reference: Aura): violet-black, purple keywords, iris-indigo branches and imports, peach-gold functions, neon-mint strings, orchid numbers, pink-lilac properties.
-- **overload canopy** (reference: NVIDIA Green Pro): deep forest-black, NVIDIA lime-green keywords, emerald branches and sage-mint imports, chartreuse functions, emerald strings, amber control flow, warm gold numbers.
-- **overload moss** (reference: NVIDIA Green Pro): NVIDIA Green Pro palette on a higher-contrast forest-black workbench: green keywords and sage-mint imports, sunlit chartreuse functions, olive-lime strings, amber control flow, warm gold numbers.
+- **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, periwinkle branches and imports, chartreuse-lime functions, muted sage strings, sand-gold keys, ice-sky numbers.
+- **overload amethyst** (reference: Aura): violet-black, purple keywords, iris-indigo branches and imports, peach-gold functions, neon-mint strings, ice-blue keys, orchid numbers, pink-lilac properties.
+- **overload canopy** (reference: NVIDIA Green Pro): deep forest-black, NVIDIA lime-green keywords, emerald branches and sage-mint imports, chartreuse functions, emerald strings, amber control flow, sunlit-gold keys, eucalyptus numbers.
+- **overload moss** (reference: NVIDIA Green Pro): NVIDIA Green Pro palette on a higher-contrast forest-black workbench: green keywords and sage-mint imports, sunlit chartreuse functions, olive-lime strings, mint-jade keys, amber control flow, warm gold numbers.
 - **overload oxide**: copper and its patina. An oxblood-brown black with warm cream text, verdigris keywords and accent, copper-amber functions, steel-blue types, brass classes, patina green strings, lilac numbers.
 - **overload garnet**: wine-black with a warm red cast and a coral accent.
 - **overload verdigris**: deep patina teal-black with burnished copper keywords, verdigris functions, parchment-lime strings, sea-glass types and antique-gold keys.
