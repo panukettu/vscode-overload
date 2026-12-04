@@ -523,7 +523,7 @@ const graphite = (() => {
 
 // VIOLET. Night orchid: plum-black with a violet cast. Orchid storage,
 // red-pink flow, periwinkle branches, aqua-mint functions, sky types, honey
-// classes, apricot strings, lavender numbers.
+// classes and numbers, iris-lavender keys, apricot strings.
 const violet = (() => {
   const bg = (L) => oklch(L, 0.024, 300);
   const c = {
@@ -558,19 +558,20 @@ const violet = (() => {
   };
   const t = syntax(
     {
-      storage: 325,
+      storage: 332,
       flow: 3,
-      branch: 258,
+      branch: 236,
       call: 168,
-      type: 212,
+      type: 206,
       class: 96,
       ns: 130,
-      member: 300,
-      key: 84,
+      member: [345, 0.01, 0.85],
+      key: [296, 0.01, 0.96],
+      keyShift: 16,
       string: 28,
       templ: 335,
-      number: 135,
-      constant: 300,
+      number: 84,
+      constant: 220,
       warm: 330,
       object: 95,
     },
@@ -707,8 +708,8 @@ const pink = (() => {
 })();
 
 // ABYSS. Deep sea: a teal-navy with real chroma in the background, pale
-// cyan-grey text. Coral storage, red-pink flow, blue branches, neon turquoise
-// functions, gold types (the warm exception), lemon classes, magenta keys,
+// cyan-grey text. Coral storage, red-pink flow, indigo branches, neon turquoise
+// functions, gold types (the warm exception), lemon classes, pelagic-sky keys,
 // seafoam strings. Accent turquoise.
 const abyss = (() => {
   const bg = (L) => oklch(L, 0.03, 225);
@@ -740,17 +741,18 @@ const abyss = (() => {
     {
       storage: 38,
       flow: 4,
-      branch: 245,
+      branch: 276,
       call: 185,
       type: 85,
       class: 115,
       ns: 150,
-      member: 285,
-      key: 344,
+      member: 304,
+      key: [230, 0, 0.95],
+      keyShift: 16,
       string: 148,
       templ: 38,
-      number: 315,
-      constant: 265,
+      number: 340,
+      constant: 292,
       warm: 40,
       object: 100,
     },
@@ -973,8 +975,8 @@ const blush = (() => {
 })();
 
 // FUCHSIA. The cold pink take: a near-black with a faint violet cast, icy
-// whites and fuchsia on functions. Violet-blue storage, red flow, cyan
-// branches, aqua types, apricot keys, green strings, sky numbers.
+// whites and cold magenta on functions. Violet-blue storage, crimson flow,
+// cyan branches, aqua types, icy rose-pink keys, mint strings, sky numbers.
 const fuchsia = (() => {
   const bg = (L) => oklch(L, 0.009, 300);
   const c = {
@@ -1001,18 +1003,19 @@ const fuchsia = (() => {
   const t = syntax(
     {
       storage: 268,
-      flow: 10,
-      red: 32,
+      flow: 24,
+      red: 42,
       branch: 196,
-      call: 324,
+      call: 322,
       type: 162,
       class: 96,
       ns: 120,
       member: 240,
-      key: 68,
-      string: 132,
+      key: [10, 0, 0.95],
+      keyShift: -16,
+      string: [132, 0, 0.85],
       number: 238,
-      constant: 298,
+      constant: 296,
       warm: 250,
       object: 220,
     },
@@ -1060,8 +1063,8 @@ const fuchsia = (() => {
 
 // OCEAN. In the mold of Material's Deep Ocean: a deep navy-black with a
 // visible blue cast, blue-grey text, blue functions, purple storage, red flow,
-// cyan branches, teal types, yellow classes, orange keys, green strings, pink
-// numbers and a bright cyan accent.
+// sea-teal branches, warm gold types, yellow classes, ocean-sky keys, green
+// strings, pink numbers and a bright cyan accent.
 const ocean = (() => {
   const bg = (L) => oklch(L, 0.024, 278);
   const c = {
@@ -1089,16 +1092,17 @@ const ocean = (() => {
   };
   const t = syntax(
     {
-      storage: 320,
+      storage: 326,
       flow: 5,
-      branch: 196,
-      call: 258,
-      type: 165,
-      class: 96,
-      ns: 120,
-      member: 230,
-      key: 64,
-      string: 132,
+      branch: 168,
+      call: 262,
+      type: 80,
+      class: 108,
+      ns: 124,
+      member: 292,
+      key: [226, 0, 0.94],
+      keyShift: 16,
+      string: 138,
       number: 338,
       constant: 292,
       warm: 260,
@@ -1517,7 +1521,7 @@ const jade = (() => {
 // NEBULA. Deep-space violet with neon ink (reference:
 // new-themes/theme-b.png): the whole workbench carries a real purple cast,
 // electric-violet keywords, neon-green calls, electric-lime strings, aqua
-// types, yellow classes, amber keys, magenta numbers.
+// types, yellow classes, cosmic orchid keys, starlight-gold numbers.
 const nebula = (() => {
   const bg = (L) => oklch(L, 0.055, 303);
   const c = {
@@ -1556,11 +1560,11 @@ const nebula = (() => {
       type: 184,
       class: 100,
       ns: 138,
-      member: 310,
-      key: 75,
+      member: 256,
+      key: 332,
       string: [120, 0.045, 0.96],
       templ: 285,
-      number: 332,
+      number: 78,
       constant: 300,
       warm: 290,
       object: 90,
@@ -2155,9 +2159,9 @@ const verdigris = (() => {
 })();
 
 // OXIDE. Copper and its patina: an oxblood-brown black with warm cream
-// text, verdigris storage keywords and accent, copper-amber functions, steel
-// blue types, brass classes, patina green strings and lilac numbers. Red flow,
-// indigo branches, pale rose properties, plum-rose keys.
+// text, verdigris storage keywords and accent, oxidized-copper functions,
+// steel blue types, parchment-brass classes, antique-brass keys, patina green
+// strings and lilac numbers. Red flow, indigo branches, pale rose properties.
 const oxide = (() => {
   const bg = (L) => oklch(L, 0.02, 30);
   const c = {
@@ -2187,12 +2191,12 @@ const oxide = (() => {
       storage: 180,
       flow: 358,
       branch: 268,
-      call: [54, 0, 0.8],
+      call: [44, 0, 0.85],
       type: 234,
-      class: 96,
+      class: 118,
       ns: 130,
       member: 24,
-      key: [332, -0.01, 0.82],
+      key: [84, 0, 0.88],
       keyShift: -14,
       string: 148,
       templ: 350,
