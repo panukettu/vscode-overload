@@ -1,7 +1,7 @@
 {
   "name": "overload",
   "displayName": "overload",
-  "version": "1.5.6",
+  "version": "1.6.0",
   "description": "A vibrant theme in 25 palettes (regular & borderless), tuned for TypeScript, Solidity & modern VS Code.",
   "categories": [
     "Themes"
