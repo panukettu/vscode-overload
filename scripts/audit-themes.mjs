@@ -186,6 +186,7 @@ for (const p of [reference, ...palettes]) {
     .map(([x, y, min]) => [x, y, apartMin(p, x, y, min), dE(p.t[x], p.t[y], bg)])
     .filter(([, , min, d]) => d < min);
   const far = together
+    .filter(([x, y]) => !(p.customImport && x === "conditional" && y === "keywordImport"))
     .map(([x, y, max]) => [x, y, max, dE(p.t[x], p.t[y], bg)])
     .filter(([, , max, d]) => d > max);
   console.log(`\n== ${p.name}`);

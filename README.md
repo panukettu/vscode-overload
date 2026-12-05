@@ -33,6 +33,7 @@ Twenty-one variants that step away from the green accent. Each comes as a regula
 - **overload primer**: GitHub Dark lineage. Coral keywords, pink-red control flow, purple functions, ice-cyan types, warm gold keys, light-blue strings, blue accent.
 - **overload geist**: Vercel lineage. True neutral black, blue functions, pink keywords, purple control flow, ice-cyan types, amber keys, lemon classes, green strings.
 - **overload gemini**: Google Gemini code-block lineage. Soft neutral grey, periwinkle-violet keywords, magenta control flow, soft green functions, orange types, ice-blue keys, amber strings, magenta literals.
+- **overload nemesis**: Deeper Gemini lineage. Obsidian-slate code background with crimson-rose import/export keywords, keeping Gemini's periwinkle-violet keywords, magenta control flow, soft green functions, orange types, ice-blue keys and amber strings.
 - **overload jade** (reference: Green Enjoyer): deep-green side column on a forest-black editor, mint keywords, seafoam branches and imports, gold functions, celadon-jade keys, periwinkle strings, orchid numbers, lilac properties.
 - **overload nebula** (reference: Tokyo Shades): deep-space violet with neon ink: electric-violet keywords, neon-mint functions, electric-lime strings, cosmic orchid keys, starlight-gold numbers.
 - **overload ash** (reference: codesandbox): minimal grey-on-grey, lavender keywords, periwinkle branches and imports, chartreuse-lime functions, muted sage strings, sand-gold keys, ice-sky numbers.
@@ -51,7 +52,7 @@ Every palette follows the same system as the original overload, only the hues ch
 - plain variables are near-neutral and locals inside a function body drop to a muted grey, so calls and signatures stand out. Parameters are italic everywhere, so you can see where a function's inputs are used without another color.
 - keywords sit at a deeper lightness than identifiers, and chroma is pushed to the edge of the sRGB gamut; blues and violets are made a little darker so they keep their color.
 
-All of them are generated from OKLCH palettes in [scripts/build-themes.mjs](scripts/build-themes.mjs); edit the palette and run `bun run build` to regenerate the generated JSON files. `bun run audit` checks every palette for low-contrast roles, for syntax areas that sit too close in color (keyword vs function name, `return` vs `if`, strings vs calls) and for related roles that drift apart, with the original overload hues as the reference. `bun test` validates all 48 themes and the runtime tweak engine.
+All of them are generated from OKLCH palettes in [scripts/build-themes.mjs](scripts/build-themes.mjs); edit the palette and run `bun run build` to regenerate the generated JSON files. `bun run audit` checks every palette for low-contrast roles, for syntax areas that sit too close in color (keyword vs function name, `return` vs `if`, strings vs calls) and for related roles that drift apart, with the original overload hues as the reference. `bun test` validates all 50 themes and the runtime tweak engine.
 
 ### Layout
 

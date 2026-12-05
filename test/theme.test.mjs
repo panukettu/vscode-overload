@@ -59,8 +59,8 @@ const REQUIRED_SCOPES = [
 describe("theme files integrity", () => {
   const themes = pkg.contributes.themes;
 
-  test("contributes 48 themes", () => {
-    expect(themes.length).toBe(48);
+  test("contributes 50 themes", () => {
+    expect(themes.length).toBe(50);
   });
 
   test("semanticTokenScopes does not override nested object-literal keys", () => {

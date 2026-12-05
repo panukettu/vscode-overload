@@ -2,7 +2,7 @@
   "name": "overload",
   "displayName": "overload",
   "version": "1.5.6",
-  "description": "A vibrant theme in 24 palettes (regular & borderless), tuned for TypeScript, Solidity & modern VS Code.",
+  "description": "A vibrant theme in 25 palettes (regular & borderless), tuned for TypeScript, Solidity & modern VS Code.",
   "categories": [
     "Themes"
   ],
@@ -181,6 +181,16 @@
         "label": "overload gemini borderless",
         "uiTheme": "vs-dark",
         "path": "./themes/overload-gemini-borderless-color-theme.json"
+      },
+      {
+        "label": "overload nemesis",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-nemesis-color-theme.json"
+      },
+      {
+        "label": "overload nemesis borderless",
+        "uiTheme": "vs-dark",
+        "path": "./themes/overload-nemesis-borderless-color-theme.json"
       },
       {
         "label": "overload jade",

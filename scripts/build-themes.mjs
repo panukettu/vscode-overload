@@ -1,4 +1,4 @@
-// Generates the 21 OKLCH theme palettes (regular + borderless).
+// Generates the 22 OKLCH theme palettes (regular + borderless).
 // Run: bun run build
 // The original overload / alt / vibrancy themes live directly in themes/.
 
@@ -1400,6 +1400,108 @@ const gemini = (() => {
     tintStrong: oklch(0.86, 0.11, 275),
     terminal: {
       black: bg(0.37),
+      red: c.red,
+      green: oklch(0.78, 0.15, 135),
+      yellow: c.amber,
+      blue: c.blue,
+      magenta: c.magenta,
+      cyan: oklch(0.8, 0.11, 205),
+      white: c.fg,
+      brBlack: c.mute,
+      brRed: oklch(0.8, 0.16, 30),
+      brGreen: c.lime,
+      brYellow: oklch(0.9, 0.15, 95),
+      brBlue: oklch(0.86, 0.09, 260),
+      brMagenta: oklch(0.84, 0.14, 315),
+      brCyan: oklch(0.9, 0.09, 205),
+      brWhite: c.fg1,
+    },
+  };
+})();
+
+// NEMESIS. Deeper Gemini lineage: obsidian-slate code surface (#0e0f13) with
+// Gemini's periwinkle-violet storage, magenta flow, teal branches, soft green
+// functions (#ade676), orange types, lemon classes, ice-blue keys and amber
+// strings — paired with crimson-rose import/export keywords (#fd7a88).
+const nemesis = (() => {
+  const bg = (L) => oklch(L, 0.008, 265);
+  const c = {
+    bg0: bg(0.115),
+    bg1: bg(0.165),
+    bg2: bg(0.21),
+    bg3: bg(0.245),
+    bg4: bg(0.305),
+    fg: oklch(0.91, 0.002, 265),
+    fg1: oklch(0.95, 0.002, 265),
+    fgMuted: oklch(0.72, 0.008, 265),
+    fgDim: oklch(0.56, 0.008, 265),
+    mute: oklch(0.66, 0.01, 255),
+    violet: oklch(0.68, 0.15, 280),
+    blue: oklch(0.77, 0.11, 260),
+    magenta: oklch(0.72, 0.19, 315),
+    crimson: oklch(0.735, 0.185, 15),
+    orange: oklch(0.72, 0.17, 42),
+    amber: oklch(0.82, 0.15, 75),
+    lime: oklch(0.84, 0.15, 128),
+    electric: oklch(0.76, 0.16, 232),
+    red: oklch(0.68, 0.2, 25),
+  };
+  const t = syntax(
+    {
+      storage: 290,
+      flow: 332,
+      branch: 192,
+      import: [6, -0.09, 1.85],
+      call: [131, -0.014, 0.716],
+      type: 38,
+      class: 102,
+      ns: 158,
+      member: 282,
+      key: [246, 0, 0.95],
+      keyShift: 14,
+      string: 80,
+      templ: 325,
+      number: 354,
+      constant: 306,
+      warm: 265,
+      object: 95,
+    },
+    {
+      comment: c.mute,
+      dim: oklch(0.6, 0.008, 265),
+      fg: c.fg,
+      fg1: c.fg1,
+      // the original overload parameter and object-variable colors
+      override: {
+        parameter: "#b9ffb4",
+        variableObject: "#FFFFC6",
+        constantVar: "#FFFFC6",
+        embeddedObj: "#FFFFC6",
+      },
+    },
+  );
+  return {
+    name: "overload nemesis",
+    slug: "nemesis",
+    customImport: true,
+    ...c,
+    grey: c.mute,
+    t,
+    accent: oklch(0.66, 0.15, 270),
+    accent2: c.crimson,
+    accentFg: oklch(0.97, 0.004, 265),
+    cursor: c.fg1,
+    selection: a(oklch(0.38, 0.08, 270), 0xa6),
+    error: c.red,
+    warning: c.amber,
+    info: c.blue,
+    success: oklch(0.78, 0.15, 135),
+    gitModified: c.amber,
+    bracket: [c.amber, c.crimson, c.blue],
+    tint: oklch(0.86, 0.06, 270),
+    tintStrong: oklch(0.86, 0.11, 275),
+    terminal: {
+      black: bg(0.32),
       red: c.red,
       green: oklch(0.78, 0.15, 135),
       yellow: c.amber,
@@ -3741,6 +3843,7 @@ export const palettes = [
   primer,
   geist,
   gemini,
+  nemesis,
   jade,
   nebula,
   ash,
